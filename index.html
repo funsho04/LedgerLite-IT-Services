@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerLite IT Services — UK Accounting Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Clean Inter-like system font stack so no external font fetch can fail */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .nav-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(79, 70, 229, 0.35);
+    }
+    /* Accordion transition */
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+    .accordion-row.open .accordion-chevron {
+      transform: rotate(90deg);
+    }
+    .accordion-panel {
+      display: none;
+    }
+    .accordion-panel.open {
+      display: block;
+    }
+    /* Custom scrollbar */
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-slate-800 flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
+            LL
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight">LedgerLite IT Services</h1>
+            <p class="text-xs text-slate-500 font-medium">UK Sole Proprietorship Accounting Suite &bull; GBP (£)</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Main navigation">
+          <button type="button" data-tab="dashboard" class="nav-btn active px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 transition">
+            Dashboard
+          </button>
+          <button type="button" data-tab="ledger" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 transition">
+            General Ledger
+          </button>
+          <button type="button" data-tab="pnl" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 transition">
+            Income &amp; Expenditure
+          </button>
+          <button type="button" data-tab="settings" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 transition">
+            Settings
+          </button>
+        </nav>
+
+        <!-- Primary CTA -->
+        <div class="flex items-center gap-2">
+          <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Add Transaction
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5">
+      <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMsg">Saved</span>
+    </div>
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Financial Overview</h2>
+          <p class="text-xs text-slate-500">Real-time metrics calculated from your UK bank statement (Cash Basis, GBP £)</p>
+        </div>
+        <span id="txCountBadge" class="text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-full">109 Transactions</span>
+      </div>
+
+      <!-- KPI Cards (5 Core Metrics) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Total Income</p>
+          <p id="kpiTotalIncome" class="mt-2 text-2xl font-bold text-emerald-600 tabular-nums">£0.00</p>
+          <p class="mt-1 text-[11px] text-slate-400">Income + Interest income</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Total Expenditure</p>
+          <p id="kpiTotalExp" class="mt-2 text-2xl font-bold text-amber-600 tabular-nums">£0.00</p>
+          <p class="mt-1 text-[11px] text-slate-400">Direct Expenses + Bank charges</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Net Profit / Loss</p>
+          <p id="kpiNetProfit" class="mt-2 text-2xl font-bold tabular-nums">£0.00</p>
+          <p class="mt-1 text-[11px] text-slate-400">Operating Income &minus; Expenditure</p>
+        </div>
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-sm text-white">
+          <p class="text-xs font-medium text-slate-400">Closing Bank Balance</p>
+          <p id="kpiClosing" class="mt-2 text-2xl font-bold tabular-nums">£0.00</p>
+          <p id="kpiOpeningNote" class="mt-1 text-[11px] text-slate-400">Opening £2.61 + In &minus; Out</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Director&apos;s Loan Net</p>
+          <p id="kpiDirLoan" class="mt-2 text-2xl font-bold tabular-nums">£0.00</p>
+          <p class="mt-1 text-[11px] text-slate-400">Inflows &minus; Outflows (Non-P&amp;L)</p>
+        </div>
+      </div>
+
+      <!-- Inline SVG Charts Grid (Zero external dependencies) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Monthly Income vs Expenditure</h3>
+              <p class="text-xs text-slate-500">All bank inflows (emerald) vs outflows (rose) by month</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Money In</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Money Out</span>
+            </div>
+          </div>
+          <div id="monthlyChartContainer" class="w-full overflow-x-auto">
+            <!-- Inline SVG bar chart rendered by JS -->
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="mb-4">
+            <h3 class="text-base font-semibold text-slate-900">Expense Breakdown</h3>
+            <p class="text-xs text-slate-500">Share of total bank outflows by category</p>
+          </div>
+          <div id="expenseBreakdownContainer" class="flex-1 flex flex-col justify-center space-y-4">
+            <!-- Inline horizontal bar breakdown rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Cash Flow Summary Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900">Monthly Cash Flow Summary</h3>
+            <p class="text-xs text-slate-500">Chronological movement across all 12 months</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="px-5 py-3 text-left font-semibold">Month</th>
+                <th class="px-5 py-3 text-right font-semibold">Money In (£)</th>
+                <th class="px-5 py-3 text-right font-semibold">Money Out (£)</th>
+                <th class="px-5 py-3 text-right font-semibold">Net Cash Flow (£)</th>
+                <th class="px-5 py-3 text-right font-semibold">Transactions</th>
+              </tr>
+            </thead>
+            <tbody id="monthlySummaryBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GENERAL LEDGER ==================== -->
+    <section id="tab-ledger" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">General Ledger</h2>
+            <p class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-2">
+              <span>Running Balance: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">Opening £2.61 + Money In &minus; Money Out</code></span>
+              <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
+                &#10003; Category casing normalized
+              </span>
+            </p>
+          </div>
+          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm transition self-start sm:self-auto">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            Export CSV
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="lg:col-span-2">
+            <label for="filterSearch" class="block text-xs font-medium text-slate-500 mb-1">Search Description / Row #</label>
+            <input id="filterSearch" type="text" placeholder="Search client, Ref, Training, Hidea..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="filterCategory" class="block text-xs font-medium text-slate-500 mb-1">Category</label>
+            <select id="filterCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">All Categories</option>
+              <option value="Income">Income</option>
+              <option value="Interest income">Interest income</option>
+              <option value="Direct Expenses">Direct Expenses</option>
+              <option value="Bank charges">Bank charges</option>
+              <option value="Director's Loan">Director&apos;s Loan</option>
+              <option value="Contra">Contra</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterDateFrom" class="block text-xs font-medium text-slate-500 mb-1">From Date</label>
+            <input id="filterDateFrom" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="filterDateTo" class="block text-xs font-medium text-slate-500 mb-1">To Date</label>
+            <input id="filterDateTo" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <button id="clearFiltersBtn" type="button" class="text-indigo-600 hover:text-indigo-800 font-semibold">Clear Filters</button>
+          <span id="filteredSummary" class="font-medium text-slate-700 tabular-nums">Showing 109 transactions</span>
+        </div>
+      </div>
+
+      <!-- Ledger Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto table-scroll">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Num</th>
+                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Date</th>
+                <th class="px-4 py-3 text-left font-semibold min-w-[280px]">Description</th>
+                <th class="px-4 py-3 text-right font-semibold whitespace-nowrap">Money out £</th>
+                <th class="px-4 py-3 text-right font-semibold whitespace-nowrap">Money in £</th>
+                <th class="px-4 py-3 text-right font-semibold whitespace-nowrap">Running Balance £</th>
+                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Category</th>
+                <th class="px-4 py-3 text-center font-semibold whitespace-nowrap">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INCOME & EXPENDITURE (P&L WITH ACCORDIONS) ==================== -->
+    <section id="tab-pnl" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-5xl mx-auto">
+        <div class="border-b border-slate-200 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Income &amp; Expenditure Statement (P&amp;L)</h2>
+            <p class="text-sm text-slate-500">LedgerLite IT Services &bull; Click any line item below to inspect the underlying transactions</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="expandAllBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+              Expand All
+            </button>
+            <button id="collapseAllBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+              Collapse All
+            </button>
+          </div>
+        </div>
+
+        <!-- Operating Income Section -->
+        <div class="mb-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">Operating Income</h3>
+          <div class="space-y-2.5" id="pnlIncomeAccordions"></div>
+          <div class="mt-3 flex justify-between items-center py-3 px-4 rounded-xl bg-emerald-50 border border-emerald-200 font-bold text-emerald-900 text-sm">
+            <span>Total Operating Income</span>
+            <span id="pnlTotalIncome" class="tabular-nums">£0.00</span>
+          </div>
+        </div>
+
+        <!-- Operating Expenditure Section -->
+        <div class="mb-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-3">Less: Operating Expenditure</h3>
+          <div class="space-y-2.5" id="pnlExpenseAccordions"></div>
+          <div class="mt-3 flex justify-between items-center py-3 px-4 rounded-xl bg-amber-50 border border-amber-200 font-bold text-amber-900 text-sm">
+            <span>Total Operating Expenditure</span>
+            <span id="pnlTotalExpenses" class="tabular-nums">£0.00</span>
+          </div>
+        </div>
+
+        <!-- Net Operating Profit / Loss -->
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 py-4 px-5 rounded-xl bg-slate-900 text-white mb-8">
+          <div>
+            <p class="text-sm font-semibold">Net Operating Profit / (Loss)</p>
+            <p class="text-xs text-slate-400">Trading P&amp;L before Balance Sheet / Non-Trading movements</p>
+          </div>
+          <span id="pnlNetProfit" class="text-2xl font-bold tabular-nums">£0.00</span>
+        </div>
+
+        <!-- Balance Sheet / Non-Trading Movements -->
+        <div class="border-t border-slate-200 pt-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Balance Sheet / Non-Trading Movements</h3>
+          <p class="text-xs text-slate-400 mb-4">Reconciled below the P&amp;L so capital movements and contra refunds do not distort operating profit.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+              <p class="font-semibold text-slate-800 mb-2">Director&apos;s Loan (Capital / Drawings)</p>
+              <div class="space-y-1.5 text-slate-600">
+                <div class="flex justify-between"><span>Money In (Introduced / Rejections)</span><span id="pnlDirIn" class="tabular-nums font-medium text-emerald-700">£0.00</span></div>
+                <div class="flex justify-between"><span>Money Out (Drawings / Repayments)</span><span id="pnlDirOut" class="tabular-nums font-medium text-rose-700">£0.00</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200 font-bold text-slate-900"><span>Net Movement</span><span id="pnlDirNet" class="tabular-nums">£0.00</span></div>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+              <p class="font-semibold text-slate-800 mb-2">Contra / Clearing Items</p>
+              <div class="space-y-1.5 text-slate-600">
+                <div class="flex justify-between"><span>Money In (Refunds)</span><span id="pnlContraIn" class="tabular-nums font-medium text-emerald-700">£0.00</span></div>
+                <div class="flex justify-between"><span>Money Out (Contra Payments)</span><span id="pnlContraOut" class="tabular-nums font-medium text-rose-700">£0.00</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200 font-bold text-slate-900"><span>Net Contra Balance</span><span id="pnlContraNet" class="tabular-nums">£0.00</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SETTINGS ==================== -->
+    <section id="tab-settings" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-2xl mx-auto space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Settings &amp; Data Management</h2>
+          <p class="text-sm text-slate-500 mt-1">Adjust your opening balance or reset to the original 109 bank statement rows.</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/70 space-y-3">
+          <label for="openingBalanceInput" class="block text-sm font-semibold text-slate-800">Opening Bank Balance (£)</label>
+          <p class="text-xs text-slate-500">Default is <strong>£2.61</strong>, derived from Row 2 of your bank statement (<code class="bg-white px-1 py-0.5 rounded border border-slate-200">-£5.89 + £8.50 = £2.61</code>).</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="openingBalanceInput" type="number" step="0.01" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm tabular-nums bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="saveOpeningBtn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+              Update Balance
+            </button>
+          </div>
+        </div>
+
+        <div class="border border-rose-200 rounded-xl p-5 bg-rose-50/50 space-y-3">
+          <h3 class="text-sm font-semibold text-rose-900">Reset to Original Bank Statement</h3>
+          <p class="text-xs text-rose-700">Restores the exact 109 starting transactions (Rows 2&ndash;110) and sets Opening Balance back to £2.61.</p>
+          <button id="resetDataBtn" type="button" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+            Reset Data to Default
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ADD / EDIT TRANSACTION MODAL ==================== -->
+  <div id="txModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Add Transaction</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="txForm" class="p-6 space-y-4">
+        <input type="hidden" id="txEditIndex" value="-1" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="txDate" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="txDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="txCat" class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+            <select id="txCat" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Income">Income</option>
+              <option value="Interest income">Interest income</option>
+              <option value="Direct Expenses">Direct Expenses</option>
+              <option value="Bank charges">Bank charges</option>
+              <option value="Director's Loan">Director&apos;s Loan</option>
+              <option value="Contra">Contra</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="txDesc" class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+          <textarea id="txDesc" rows="2" required placeholder="e.g. Direct Credit From Client Ref: Training" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="txOut" class="block text-xs font-semibold text-slate-700 mb-1">Money out (£)</label>
+            <input id="txOut" type="number" step="0.01" min="0" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="txIn" class="block text-xs font-semibold text-slate-700 mb-1">Money in (£)</label>
+            <input id="txIn" type="number" step="0.01" min="0" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <p id="modalError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-6 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmBody" class="text-sm text-slate-600">Are you sure?</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <span>&copy; 2024&ndash;2026 LedgerLite IT Services &bull; UK Sole Proprietorship</span>
+      <span id="storageStatus">Safe browser storage enabled</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. EXACT BANK STATEMENT DATA (Rows 2–110, normalized casing)
+      // =====================================================================
+      var DEFAULT_OPENING_BALANCE = 2.61;
+      var STORAGE_KEY_TX = 'ledgerlite_uk_tx_v2';
+      var STORAGE_KEY_BAL = 'ledgerlite_uk_bal_v2';
+
+      var DEFAULT_TRANSACTIONS = [
+        {num:2, date:'2024-01-09', desc:'Commission Charges For The Period 13 November 2025 /12 Dec', out:8.50, in:0, cat:'Bank charges'},
+        {num:3, date:'2024-01-25', desc:'Internet Banking Transfer From Account 33268454 at 20-27-26 Loan', out:0, in:3500.00, cat:'Income'},
+        {num:4, date:'2024-01-26', desc:'Standing Order to Olalekan Chase Ref:- 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:5, date:'2024-02-05', desc:'Commission Charges For The Period 13 Dec 2023/14 January 2025 2024', out:8.50, in:0, cat:'Bank charges'},
+        {num:6, date:'2024-02-05', desc:'Interest Charged', out:0.03, in:0, cat:'Bank charges'},
+        {num:7, date:'2024-02-23', desc:'Rejection: Olalekan Chase Ref: 001 Insufficient Funds to Make This/Other Payments', out:0, in:3350.00, cat:"Director's Loan"},
+        {num:8, date:'2024-02-23', desc:'Standing Order to Olalekan Chase Ref:- 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:9, date:'2024-02-26', desc:'Direct Credit From Olalekan Gafar Ref: Salary', out:0, in:3390.00, cat:"Director's Loan"},
+        {num:10, date:'2024-02-26', desc:'On-Line Banking Bill Payment to Olalekan Chase Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:11, date:'2024-02-27', desc:'On-Line Banking Bill Payment to Monica Umeh Ref: Gift', out:50.00, in:0, cat:'Direct Expenses'},
+        {num:12, date:'2024-03-06', desc:'Commission Charges For The Period 15 January 2025 /12 February 2025', out:8.50, in:0, cat:'Bank charges'},
+        {num:13, date:'2024-03-06', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:3000.00, cat:'Income'},
+        {num:14, date:'2024-03-06', desc:'Interest Charged', out:0.05, in:0, cat:'Bank charges'},
+        {num:15, date:'2024-03-11', desc:'On-Line Banking Bill Payment to Biodun Awoyemi Ref: Zamani', out:3000.00, in:0, cat:'Direct Expenses'},
+        {num:16, date:'2024-03-15', desc:'Direct Credit From Robinson-Isr Ref: Training', out:0, in:3500.00, cat:'Income'},
+        {num:17, date:'2024-03-27', desc:'Direct Credit From Elixonn Properties Ref: Training', out:0, in:4000.00, cat:'Income'},
+        {num:18, date:'2024-03-27', desc:'On-Line Banking Bill Payment to Biodun Awoyemi Ref: Zamani', out:4000.00, in:0, cat:'Direct Expenses'},
+        {num:19, date:'2024-04-02', desc:'Direct Credit From Olalekan Gafar Ref: Salary', out:0, in:750.00, cat:"Director's Loan"},
+        {num:20, date:'2024-04-02', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:21, date:'2024-04-08', desc:'Commission Charges For The Period 13 February 2025 /12 Mar', out:8.50, in:0, cat:'Bank charges'},
+        {num:22, date:'2024-04-26', desc:'Direct Credit From Olalekan Gafar Ref: Salary', out:0, in:2396.00, cat:"Director's Loan"},
+        {num:23, date:'2024-04-26', desc:'Standing Order to Olalekan Gafar Ref:- 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:24, date:'2024-05-07', desc:'Commission Charges For The Period 13 Mar /14 Ap', out:8.50, in:0, cat:'Bank charges'},
+        {num:25, date:'2024-05-29', desc:'Direct Credit From Adebowale Makanjuo', out:0, in:500.00, cat:'Income'},
+        {num:26, date:'2024-05-29', desc:'Direct Credit From Bolarinwa Erinfola', out:0, in:500.00, cat:'Income'},
+        {num:27, date:'2024-05-29', desc:'Direct Credit From Lawal G O Ref: Blessing', out:0, in:500.00, cat:'Income'},
+        {num:28, date:'2024-05-29', desc:'Direct Credit From Opeyemi Oresanwo Ref: Sent From Revolut', out:0, in:500.00, cat:'Income'},
+        {num:29, date:'2024-05-31', desc:'Direct Credit From Busayo Kehinde', out:0, in:500.00, cat:'Income'},
+        {num:30, date:'2024-05-31', desc:'Direct Credit From Ileleji Oghenetega Ref: Ileleji Oghenetega', out:0, in:500.00, cat:'Income'},
+        {num:31, date:'2024-05-31', desc:'Direct Credit From Olusola Awolesi Ref: Ajo', out:0, in:500.00, cat:'Income'},
+        {num:32, date:'2024-05-31', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:33, date:'2024-05-31', desc:'Rejection: Olalekan Gafar Ref: 001 Insufficient Funds to Make This/Other Payments', out:0, in:3350.00, cat:"Director's Loan"},
+        {num:34, date:'2024-05-31', desc:'Standing Order to Olalekan Gafar Ref:- 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:35, date:'2024-06-04', desc:'Commission Charges For The Period 15 Apr 2024 /12 May', out:8.50, in:0, cat:'Bank charges'},
+        {num:36, date:'2024-06-27', desc:'Direct Credit From Busayo Kehinde Ref: Ghafleks Limited', out:0, in:840.00, cat:'Income'},
+        {num:37, date:'2024-06-28', desc:'Standing Order to Olalekan Gafar Ref:- 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:38, date:'2024-06-28', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:39, date:'2024-06-28', desc:'Direct Credit From Olalekan Gafar Ref: Chase', out:0, in:2350.00, cat:"Director's Loan"},
+        {num:40, date:'2024-06-28', desc:'Rejection: Olalekan Gafar Ref: 001 Insufficient Funds to Make This/Other Payments', out:0, in:3350.00, cat:"Director's Loan"},
+        {num:41, date:'2024-07-02', desc:'Direct Credit From Busayo Kehinde Ref: Ghafleks Limited', out:0, in:500.00, cat:'Income'},
+        {num:42, date:'2024-07-03', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:610.00, in:0, cat:'Direct Expenses'},
+        {num:43, date:'2024-07-03', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:610.00, cat:'Income'},
+        {num:44, date:'2024-07-03', desc:'Direct Credit From Opeyemi Oresanwo Ref: Sent From Revolut', out:0, in:4500.00, cat:'Income'},
+        {num:45, date:'2024-07-05', desc:'Commission Charges For The Period 13 May /12 Jun', out:8.50, in:0, cat:'Bank charges'},
+        {num:46, date:'2024-07-05', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:2000.00, in:0, cat:"Director's Loan"},
+        {num:47, date:'2024-07-08', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:300.00, in:0, cat:'Direct Expenses'},
+        {num:48, date:'2024-07-15', desc:'On-Line Banking Bill Payment to Busayo Kehinde Ref: Ref', out:500.00, in:0, cat:'Direct Expenses'},
+        {num:49, date:'2024-07-17', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:40.00, cat:'Income'},
+        {num:50, date:'2024-07-29', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:51, date:'2024-07-29', desc:'Internet Banking Transfer From Account 33268454 at 20-27-26 Mobile-Channel', out:0, in:1100.00, cat:'Income'},
+        {num:52, date:'2024-07-31', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:500.00, cat:'Income'},
+        {num:53, date:'2024-08-01', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:109.00, in:0, cat:'Direct Expenses'},
+        {num:54, date:'2024-08-05', desc:'Commission Charges For The Period 13 Jun /14 Jul', out:8.50, in:0, cat:'Bank charges'},
+        {num:55, date:'2024-08-05', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:380.00, in:0, cat:'Direct Expenses'},
+        {num:56, date:'2024-08-19', desc:'Direct Credit From Kehinde Balogun Ref: Sent From Revolut', out:0, in:2000.00, cat:'Income'},
+        {num:57, date:'2024-08-20', desc:'Direct Credit From Kehinde Balogun Ref: Sent From Revolut', out:0, in:1000.00, cat:'Income'},
+        {num:58, date:'2024-08-23', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:55.00, cat:'Income'},
+        {num:59, date:'2024-08-28', desc:'Direct Credit From Olalekan Gafar Ref: Salary', out:0, in:300.00, cat:"Director's Loan"},
+        {num:60, date:'2024-08-30', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:61, date:'2024-09-05', desc:'Commission Charges For The Period 15 Jul /12 Aug', out:8.50, in:0, cat:'Bank charges'},
+        {num:62, date:'2024-09-11', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:1000.00, cat:'Income'},
+        {num:63, date:'2024-09-11', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:1000.00, in:0, cat:'Direct Expenses'},
+        {num:64, date:'2024-09-20', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3000.00, in:0, cat:"Director's Loan"},
+        {num:65, date:'2024-09-20', desc:'Direct Credit From Oresanwo O Ref: Co', out:0, in:3000.00, cat:'Income'},
+        {num:66, date:'2024-09-30', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:1000.00, in:0, cat:"Director's Loan"},
+        {num:67, date:'2024-09-30', desc:'Direct Credit From O Ayeni Ref: Refund', out:0, in:1000.00, cat:'Income'},
+        {num:68, date:'2024-10-07', desc:'Commission Charges For The Period 13 Aug /12 Sep', out:10.10, in:0, cat:'Bank charges'},
+        {num:69, date:'2024-10-07', desc:'On-Line Banking Bill Payment to Olalekan Savings Ref: Chase', out:800.00, in:0, cat:"Director's Loan"},
+        {num:70, date:'2024-10-07', desc:'On-Line Banking Bill Payment to Road 2 Lagos Limit Ref: Owanbe November 202520', out:1250.00, in:0, cat:'Direct Expenses'},
+        {num:71, date:'2024-10-07', desc:'On-Line Banking Bill Payment to Gabriel Kosoko Ref: Taiwo', out:1500.00, in:0, cat:'Direct Expenses'},
+        {num:72, date:'2024-10-07', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:73, date:'2024-10-07', desc:'On-Line Banking Bill Payment to Hidea Ltd Ref: Invoice 024', out:4000.00, in:0, cat:'Direct Expenses'},
+        {num:74, date:'2024-10-07', desc:'On-Line Banking Bill Payment to Hidea Ltd Ref: Cloud Migration', out:4250.00, in:0, cat:'Direct Expenses'},
+        {num:75, date:'2024-10-07', desc:'Direct Credit From Olalekan Gafar Ref: Chase', out:0, in:2000.00, cat:"Director's Loan"},
+        {num:76, date:'2024-10-07', desc:'Direct Credit From Olalekan Gafar Ref: Chase', out:0, in:3000.00, cat:"Director's Loan"},
+        {num:77, date:'2024-10-07', desc:'Direct Credit From K Aladetuyi Ref: Contribution', out:0, in:4200.00, cat:'Income'},
+        {num:78, date:'2024-10-07', desc:'Direct Credit From K Aladetuyi - SF Refund', out:0, in:6000.00, cat:'Income'},
+        {num:79, date:'2024-10-07', desc:'Business Banking Loyalty Reward For Period 13 Aug - 12 Sep', out:0, in:0.11, cat:'Interest income'},
+        {num:80, date:'2024-10-08', desc:'Direct Credit From O Ayeni', out:0, in:1000.00, cat:'Income'},
+        {num:81, date:'2024-10-09', desc:'Direct Credit From Kolawole Oshinowo Ref: Sent From Revolut', out:0, in:500.00, cat:'Income'},
+        {num:82, date:'2024-10-14', desc:'On-Line Banking Bill Payment to Olalekan Savings', out:1500.00, in:0, cat:"Director's Loan"},
+        {num:83, date:'2024-10-15', desc:'Direct Credit From H Ayeni', out:0, in:1000.00, cat:'Income'},
+        {num:84, date:'2024-10-21', desc:'Direct Credit From O Ayeni', out:0, in:1000.00, cat:'Income'},
+        {num:85, date:'2024-10-25', desc:'Direct Credit From K Aladetuyi Ref: SF Refunds. Thanks', out:0, in:500.00, cat:'Income'},
+        {num:86, date:'2024-10-28', desc:'Direct Credit From Right Hand Group L Ref: March 2024keting', out:0, in:500.00, cat:'Income'},
+        {num:87, date:'2024-10-30', desc:'Direct Credit From Adebowale Makanjuo Ref: Ghafleks Limited', out:0, in:500.00, cat:'Income'},
+        {num:88, date:'2024-10-30', desc:'Direct Credit From Lawal G O Ref: Blessing', out:0, in:500.00, cat:'Income'},
+        {num:89, date:'2024-10-30', desc:'Direct Credit From Busayo Kehinde Ref: Ghafleks Limited', out:0, in:750.00, cat:'Income'},
+        {num:90, date:'2024-10-31', desc:'On-Line Banking Bill Payment to Busayo Kehinde Ref: Ref', out:1000.00, in:0, cat:'Direct Expenses'},
+        {num:91, date:'2024-10-31', desc:'On-Line Banking Bill Payment to Olalekan Savings Ref: Chase', out:1440.00, in:0, cat:"Director's Loan"},
+        {num:92, date:'2024-10-31', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3350.00, in:0, cat:"Director's Loan"},
+        {num:93, date:'2024-10-31', desc:'Direct Credit From Olusola Awolesi Ref: Serve', out:0, in:250.00, cat:'Income'},
+        {num:94, date:'2024-10-31', desc:'Direct Credit From Adebisi Ogunlade', out:0, in:500.00, cat:'Income'},
+        {num:95, date:'2024-10-31', desc:'Direct Credit From Olonitola F Ref: Ajo', out:0, in:500.00, cat:'Income'},
+        {num:96, date:'2024-10-31', desc:'Direct Credit From Oresanwo O Ref: Co', out:0, in:500.00, cat:'Income'},
+        {num:97, date:'2024-11-04', desc:'Commission Charges For The Period 13 Sep /13 Oct', out:13.60, in:0, cat:'Bank charges'},
+        {num:98, date:'2024-11-04', desc:'Direct Credit From O Ayeni Ref: Refund', out:0, in:500.00, cat:'Income'},
+        {num:99, date:'2024-11-04', desc:'Business Banking Loyalty Reward For Period 13 Sep - 13 Oct', out:0, in:0.28, cat:'Interest income'},
+        {num:100, date:'2024-11-05', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:500.00, in:0, cat:'Direct Expenses'},
+        {num:101, date:'2024-11-07', desc:'Direct Credit From O Ayeni', out:0, in:500.00, cat:'Income'},
+        {num:102, date:'2024-11-22', desc:'On-Line Banking Bill Payment to Muhammad Bilal Ref: Olivia Doona X', out:216.00, in:0, cat:'Contra'},
+        {num:103, date:'2024-11-25', desc:'Direct Credit From Luqman Adelaja Ref: Luqman', out:0, in:700.00, cat:'Income'},
+        {num:104, date:'2024-11-28', desc:'Direct Credit From Olalekan Gafar Ref: Salary', out:0, in:1400.00, cat:"Director's Loan"},
+        {num:105, date:'2024-11-29', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:3118.72, in:0, cat:"Director's Loan"},
+        {num:106, date:'2024-12-03', desc:'Internet Banking Transfer to Account 33268454 at 20-27-26 Mobile-Channel', out:206.00, in:0, cat:'Direct Expenses'},
+        {num:107, date:'2024-12-03', desc:'Receipt Re Scam Refund Ref: Barclaycard Northa', out:0, in:216.00, cat:'Contra'},
+        {num:108, date:'2024-12-05', desc:'Commission Charges For The Period 16 Oct /12 November 2025', out:8.50, in:0, cat:'Bank charges'},
+        {num:109, date:'2024-12-06', desc:'Direct Credit From O Ayeni Ref: Refund', out:0, in:2000.00, cat:'Income'},
+        {num:110, date:'2024-12-09', desc:'On-Line Banking Bill Payment to Olalekan Gafar Ref: 001', out:2000.00, in:0, cat:"Director's Loan"}
+      ];
+
+      // =====================================================================
+      // 2. SAFE STATE, STORAGE & HELPERS
+      // =====================================================================
+      var transactions = [];
+      var openingBalance = DEFAULT_OPENING_BALANCE;
+      var openAccordions = {};
+      var pendingConfirmCallback = null;
+      var toastTimer = null;
+
+      function cloneDefaults() {
+        return DEFAULT_TRANSACTIONS.map(function (t) {
+          return { num: t.num, date: t.date, desc: t.desc, out: t.out, in: t.in, cat: t.cat };
+        });
+      }
+
+      function normalizeCategory(cat) {
+        if (!cat) return 'Direct Expenses';
+        var lower = String(cat).trim().toLowerCase();
+        if (lower === 'direct expenses') return 'Direct Expenses';
+        if (lower === 'income') return 'Income';
+        if (lower === 'interest income') return 'Interest income';
+        if (lower === 'bank charges') return 'Bank charges';
+        if (lower === "director's loan") return "Director's Loan";
+        if (lower === 'contra') return 'Contra';
+        return String(cat).trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      function formatGBP(val) {
+        var n = Number(val) || 0;
+        var sign = n < 0 ? '-' : '';
+        return sign + '£' + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function loadState() {
+        var statusEl = document.getElementById('storageStatus');
+        try {
+          var savedTx = window.localStorage.getItem(STORAGE_KEY_TX);
+          var savedBal = window.localStorage.getItem(STORAGE_KEY_BAL);
+          transactions = savedTx ? JSON.parse(savedTx) : cloneDefaults();
+          openingBalance = savedBal !== null ? parseFloat(savedBal) : DEFAULT_OPENING_BALANCE;
+          if (!Array.isArray(transactions)) transactions = cloneDefaults();
+          if (isNaN(openingBalance)) openingBalance = DEFAULT_OPENING_BALANCE;
+          if (statusEl) statusEl.textContent = 'Changes auto-saved in browser storage';
+        } catch (err) {
+          transactions = cloneDefaults();
+          openingBalance = DEFAULT_OPENING_BALANCE;
+          if (statusEl) statusEl.textContent = 'In-memory session mode (storage restricted)';
+        }
+        transactions = transactions.map(function (t) {
+          return {
+            num: Number(t.num) || 0,
+            date: String(t.date || ''),
+            desc: String(t.desc || ''),
+            out: Number(t.out) || 0,
+            in: Number(t.in) || 0,
+            cat: normalizeCategory(t.cat)
+          };
+        });
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+          window.localStorage.setItem(STORAGE_KEY_BAL, String(openingBalance));
+        } catch (err) {
+          // Silently continue in memory if iframe blocks localStorage
+        }
+      }
+
+      function showToast(msg, isError) {
+        var toast = document.getElementById('toast');
+        var dot = document.getElementById('toastDot');
+        var msgEl = document.getElementById('toastMsg');
+        msgEl.textContent = msg;
+        dot.className = isError ? 'w-2 h-2 rounded-full bg-rose-400' : 'w-2 h-2 rounded-full bg-emerald-400';
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function openConfirm(title, body, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmBody').textContent = body;
+        pendingConfirmCallback = onConfirm;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      // =====================================================================
+      // 3. CALCULATIONS
+      // =====================================================================
+      function computeLedger() {
+        var indexed = transactions.map(function (tx, i) {
+          return { num: tx.num, date: tx.date, desc: tx.desc, out: tx.out, in: tx.in, cat: tx.cat, _origIdx: i };
+        });
+        indexed.sort(function (a, b) {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return a.num - b.num;
+        });
+
+        var running = openingBalance;
+        return indexed.map(function (tx) {
+          running = running + tx.in - tx.out;
+          tx.runningBalance = running;
+          return tx;
+        });
+      }
+
+      function computeMetrics(ledger) {
+        var totalIn = 0;
+        var totalOut = 0;
+        var cats = {
+          'Income': { in: 0, out: 0, items: [] },
+          'Interest income': { in: 0, out: 0, items: [] },
+          'Direct Expenses': { in: 0, out: 0, items: [] },
+          'Bank charges': { in: 0, out: 0, items: [] },
+          "Director's Loan": { in: 0, out: 0, items: [] },
+          'Contra': { in: 0, out: 0, items: [] }
+        };
+        var monthly = {};
+
+        for (var i = 0; i < ledger.length; i++) {
+          var tx = ledger[i];
+          totalIn += tx.in;
+          totalOut += tx.out;
+
+          var c = normalizeCategory(tx.cat);
+          if (!cats[c]) cats[c] = { in: 0, out: 0, items: [] };
+          cats[c].in += tx.in;
+          cats[c].out += tx.out;
+          cats[c].items.push(tx);
+
+          var ym = tx.date ? tx.date.slice(0, 7) : 'Unknown';
+          if (!monthly[ym]) monthly[ym] = { in: 0, out: 0, count: 0 };
+          monthly[ym].in += tx.in;
+          monthly[ym].out += tx.out;
+          monthly[ym].count += 1;
+        }
+
+        var closingBalance = openingBalance + totalIn - totalOut;
+        var opIncome = cats['Income'].in + cats['Interest income'].in;
+        var opExpenses = cats['Direct Expenses'].out + cats['Bank charges'].out;
+        var netProfit = opIncome - opExpenses;
+        var dirLoanNet = cats["Director's Loan"].in - cats["Director's Loan"].out;
+        var contraNet = cats['Contra'].in - cats['Contra'].out;
+
+        return {
+          totalIn: totalIn,
+          totalOut: totalOut,
+          closingBalance: closingBalance,
+          opIncome: opIncome,
+          opExpenses: opExpenses,
+          netProfit: netProfit,
+          dirLoanNet: dirLoanNet,
+          contraNet: contraNet,
+          cats: cats,
+          monthly: monthly
+        };
+      }
+
+      // =====================================================================
+      // 4. RENDERING
+      // =====================================================================
+      function renderAll() {
+        var ledger = computeLedger();
+        var metrics = computeMetrics(ledger);
+
+        renderDashboard(metrics, ledger);
+        renderLedgerTable(ledger);
+        renderPnL(metrics);
+        var balInput = document.getElementById('openingBalanceInput');
+        if (balInput) balInput.value = openingBalance.toFixed(2);
+      }
+
+      function renderDashboard(m, ledger) {
+        document.getElementById('txCountBadge').textContent = ledger.length + ' Transactions';
+        document.getElementById('kpiTotalIncome').textContent = formatGBP(m.opIncome);
+        document.getElementById('kpiTotalExp').textContent = formatGBP(m.opExpenses);
+
+        var npEl = document.getElementById('kpiNetProfit');
+        npEl.textContent = formatGBP(m.netProfit);
+        npEl.className = 'mt-2 text-2xl font-bold tabular-nums ' + (m.netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600');
+
+        document.getElementById('kpiClosing').textContent = formatGBP(m.closingBalance);
+        document.getElementById('kpiOpeningNote').textContent = 'Opening ' + formatGBP(openingBalance) + ' + In - Out';
+
+        var dlEl = document.getElementById('kpiDirLoan');
+        dlEl.textContent = formatGBP(m.dirLoanNet);
+        dlEl.className = 'mt-2 text-2xl font-bold tabular-nums ' + (m.dirLoanNet >= 0 ? 'text-slate-900' : 'text-rose-600');
+
+        renderMonthlySvgChart(m.monthly);
+        renderExpenseBreakdown(m.cats);
+        renderMonthlySummaryTable(m.monthly);
+      }
+
+      function renderMonthlySvgChart(monthly) {
+        var container = document.getElementById('monthlyChartContainer');
+        var months = Object.keys(monthly).sort();
+        if (months.length === 0) {
+          container.innerHTML = '<p class="text-sm text-slate-400 py-8 text-center">No data to display.</p>';
+          return;
+        }
+
+        var maxVal = 100;
+        for (var i = 0; i < months.length; i++) {
+          var row = monthly[months[i]];
+          if (row.in > maxVal) maxVal = row.in;
+          if (row.out > maxVal) maxVal = row.out;
+        }
+
+        var w = Math.max(600, months.length * 58);
+        var h = 260;
+        var padLeft = 58;
+        var padBottom = 38;
+        var padTop = 18;
+        var plotW = w - padLeft - 16;
+        var plotH = h - padTop - padBottom;
+        var groupW = plotW / months.length;
+        var barW = Math.min(20, groupW * 0.34);
+
+        var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var svgParts = [
+          '<svg viewBox="0 0 ' + w + ' ' + h + '" class="w-full h-64 min-w-[540px]" role="img" aria-label="Monthly Income vs Expenditure chart">'
+        ];
+
+        // Horizontal gridlines
+        for (var g = 0; g <= 4; g++) {
+          var frac = g / 4;
+          var y = padTop + plotH - frac * plotH;
+          var labelVal = Math.round(maxVal * frac);
+          svgParts.push('<line x1="' + padLeft + '" y1="' + y.toFixed(1) + '" x2="' + (w - 16) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" />');
+          svgParts.push('<text x="' + (padLeft - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#64748b">£' + labelVal.toLocaleString('en-GB') + '</text>');
+        }
+
+        // Bars
+        for (var j = 0; j < months.length; j++) {
+          var ym = months[j];
+          var d = monthly[ym];
+          var cx = padLeft + j * groupW + groupW / 2;
+          var inH = (d.in / maxVal) * plotH;
+          var outH = (d.out / maxVal) * plotH;
+          var inY = padTop + plotH - inH;
+          var outY = padTop + plotH - outH;
+
+          var parts = ym.split('-');
+          var lbl = parts.length === 2 ? monthNames[parseInt(parts[1], 10) - 1] + ' ' + parts[0].slice(2) : ym;
+
+          svgParts.push('<rect x="' + (cx - barW - 2).toFixed(1) + '" y="' + inY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, inH).toFixed(1) + '" rx="4" fill="#10b981"><title>' + escapeHtml(lbl) + ' Money In: ' + escapeHtml(formatGBP(d.in)) + '</title></rect>');
+          svgParts.push('<rect x="' + (cx + 2).toFixed(1) + '" y="' + outY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, outH).toFixed(1) + '" rx="4" fill="#f43f5e"><title>' + escapeHtml(lbl) + ' Money Out: ' + escapeHtml(formatGBP(d.out)) + '</title></rect>');
+          svgParts.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" font-size="11" fill="#475569">' + escapeHtml(lbl) + '</text>');
+        }
+
+        svgParts.push('</svg>');
+        container.innerHTML = svgParts.join('');
+      }
+
+      function renderExpenseBreakdown(cats) {
+        var container = document.getElementById('expenseBreakdownContainer');
+        var rows = [
+          { label: "Director's Loan", amount: cats["Director's Loan"].out, color: 'bg-indigo-500' },
+          { label: 'Direct Expenses', amount: cats['Direct Expenses'].out, color: 'bg-amber-500' },
+          { label: 'Contra', amount: cats['Contra'].out, color: 'bg-cyan-500' },
+          { label: 'Bank charges', amount: cats['Bank charges'].out, color: 'bg-slate-500' }
+        ];
+        var total = 0;
+        for (var i = 0; i < rows.length; i++) total += rows[i].amount;
+
+        container.innerHTML = rows.map(function (r) {
+          var pct = total > 0 ? (r.amount / total) * 100 : 0;
+          return (
+            '<div class="space-y-1.5">' +
+              '<div class="flex justify-between text-xs">' +
+                '<span class="font-semibold text-slate-700">' + escapeHtml(r.label) + '</span>' +
+                '<span class="tabular-nums font-medium text-slate-600">' + escapeHtml(formatGBP(r.amount)) + ' (' + pct.toFixed(1) + '%)</span>' +
+              '</div>' +
+              '<div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">' +
+                '<div class="h-full ' + r.color + ' rounded-full" style="width:' + pct.toFixed(1) + '%"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderMonthlySummaryTable(monthly) {
+        var tbody = document.getElementById('monthlySummaryBody');
+        var months = Object.keys(monthly).sort();
+        var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        tbody.innerHTML = months.map(function (ym) {
+          var d = monthly[ym];
+          var net = d.in - d.out;
+          var parts = ym.split('-');
+          var label = parts.length === 2 ? monthNames[parseInt(parts[1], 10) - 1] + ' ' + parts[0] : ym;
+          return (
+            '<tr class="hover:bg-slate-50">' +
+              '<td class="px-5 py-2.5 font-medium text-slate-800">' + escapeHtml(label) + '</td>' +
+              '<td class="px-5 py-2.5 text-right tabular-nums text-emerald-600 font-medium">' + escapeHtml(formatGBP(d.in)) + '</td>' +
+              '<td class="px-5 py-2.5 text-right tabular-nums text-rose-600 font-medium">' + escapeHtml(formatGBP(d.out)) + '</td>' +
+              '<td class="px-5 py-2.5 text-right tabular-nums font-semibold ' + (net >= 0 ? 'text-emerald-700' : 'text-rose-700') + '">' + escapeHtml(formatGBP(net)) + '</td>' +
+              '<td class="px-5 py-2.5 text-right tabular-nums text-slate-500">' + d.count + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function getCategoryBadgeClass(cat) {
+        if (cat === 'Income') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        if (cat === 'Interest income') return 'bg-teal-50 text-teal-700 border-teal-200';
+        if (cat === 'Direct Expenses') return 'bg-amber-50 text-amber-700 border-amber-200';
+        if (cat === 'Bank charges') return 'bg-slate-100 text-slate-700 border-slate-200';
+        if (cat === "Director's Loan") return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        if (cat === 'Contra') return 'bg-cyan-50 text-cyan-700 border-cyan-200';
+        return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+
+      function renderLedgerTable(ledger) {
+        var search = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+        var cat = document.getElementById('filterCategory').value;
+        var from = document.getElementById('filterDateFrom').value;
+        var to = document.getElementById('filterDateTo').value;
+
+        var filtered = ledger.filter(function (tx) {
+          if (search && tx.desc.toLowerCase().indexOf(search) === -1 && String(tx.num).indexOf(search) === -1) return false;
+          if (cat !== 'ALL' && tx.cat !== cat) return false;
+          if (from && tx.date < from) return false;
+          if (to && tx.date > to) return false;
+          return true;
+        });
+
+        var tbody = document.getElementById('ledgerTableBody');
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-10 text-center text-slate-400">No transactions match your filters.</td></tr>';
+        } else {
+          tbody.innerHTML = filtered.map(function (tx) {
+            return (
+              '<tr class="hover:bg-slate-50/80 transition">' +
+                '<td class="px-4 py-2.5 text-slate-500 tabular-nums text-xs">' + tx.num + '</td>' +
+                '<td class="px-4 py-2.5 text-slate-700 whitespace-nowrap tabular-nums">' + escapeHtml(tx.date) + '</td>' +
+                '<td class="px-4 py-2.5 text-slate-800">' + escapeHtml(tx.desc) + '</td>' +
+                '<td class="px-4 py-2.5 text-right tabular-nums whitespace-nowrap ' + (tx.out > 0 ? 'text-rose-600 font-medium' : 'text-slate-300') + '">' + (tx.out > 0 ? escapeHtml(formatGBP(tx.out)) : '&mdash;') + '</td>' +
+                '<td class="px-4 py-2.5 text-right tabular-nums whitespace-nowrap ' + (tx.in > 0 ? 'text-emerald-600 font-medium' : 'text-slate-300') + '">' + (tx.in > 0 ? escapeHtml(formatGBP(tx.in)) : '&mdash;') + '</td>' +
+                '<td class="px-4 py-2.5 text-right tabular-nums whitespace-nowrap font-semibold ' + (tx.runningBalance < 0 ? 'text-rose-700' : 'text-slate-900') + '">' + escapeHtml(formatGBP(tx.runningBalance)) + '</td>' +
+                '<td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full border ' + getCategoryBadgeClass(tx.cat) + '">' + escapeHtml(tx.cat) + '</span></td>' +
+                '<td class="px-4 py-2.5 text-center whitespace-nowrap">' +
+                  '<button type="button" data-action="edit" data-idx="' + tx._origIdx + '" class="text-indigo-600 hover:text-indigo-900 text-xs font-semibold mr-2">Edit</button>' +
+                  '<button type="button" data-action="delete" data-idx="' + tx._origIdx + '" class="text-rose-600 hover:text-rose-900 text-xs font-semibold">Delete</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+        document.getElementById('filteredSummary').textContent = 'Showing ' + filtered.length + ' of ' + ledger.length + ' transactions';
+      }
+
+      // Build expandable accordion block for P&L Statement
+      function buildAccordionHtml(key, title, subtitle, items, amountKey, total) {
+        var isOpen = Boolean(openAccordions[key]);
+        var filteredItems = items.filter(function (it) { return it[amountKey] > 0; });
+
+        var rowsHtml = '';
+        if (filteredItems.length === 0) {
+          rowsHtml = '<tr><td colspan="5" class="px-4 py-4 text-center text-xs text-slate-400">No transactions recorded in this category.</td></tr>';
+        } else {
+          rowsHtml = filteredItems.map(function (it) {
+            var amt = it[amountKey];
+            var pct = total > 0 ? (amt / total) * 100 : 0;
+            return (
+              '<tr class="hover:bg-slate-50">' +
+                '<td class="px-4 py-2 text-xs text-slate-500 tabular-nums whitespace-nowrap">' + it.num + '</td>' +
+                '<td class="px-4 py-2 text-xs text-slate-700 tabular-nums whitespace-nowrap">' + escapeHtml(it.date) + '</td>' +
+                '<td class="px-4 py-2 text-xs text-slate-800">' + escapeHtml(it.desc) + '</td>' +
+                '<td class="px-4 py-2 text-xs text-right tabular-nums font-medium text-slate-900 whitespace-nowrap">' + escapeHtml(formatGBP(amt)) + '</td>' +
+                '<td class="px-4 py-2 text-xs text-right tabular-nums text-slate-500 whitespace-nowrap">' + pct.toFixed(1) + '%</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+
+        return (
+          '<div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">' +
+            '<button type="button" data-acc-key="' + escapeHtml(key) + '" class="accordion-row w-full flex items-center justify-between px-4 py-3 text-left bg-slate-50 hover:bg-slate-100/80 transition ' + (isOpen ? 'open' : '') + '">' +
+              '<div class="flex items-center gap-2.5">' +
+                '<svg class="accordion-chevron w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>' +
+                '<div>' +
+                  '<span class="text-sm font-semibold text-slate-900">' + escapeHtml(title) + '</span>' +
+                  '<span class="ml-2 text-xs text-slate-500">(' + filteredItems.length + ' items)</span>' +
+                  '<p class="text-[11px] text-slate-400">' + escapeHtml(subtitle) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="text-sm font-bold text-slate-900 tabular-nums">' + escapeHtml(formatGBP(total)) + '</span>' +
+            '</button>' +
+            '<div class="accordion-panel border-t border-slate-200 ' + (isOpen ? 'open' : '') + '">' +
+              '<div class="overflow-x-auto table-scroll">' +
+                '<table class="min-w-full divide-y divide-slate-100">' +
+                  '<thead class="bg-slate-50/70 text-[11px] uppercase tracking-wider text-slate-500">' +
+                    '<tr>' +
+                      '<th class="px-4 py-2 text-left font-semibold">Num</th>' +
+                      '<th class="px-4 py-2 text-left font-semibold">Date</th>' +
+                      '<th class="px-4 py-2 text-left font-semibold">Description</th>' +
+                      '<th class="px-4 py-2 text-right font-semibold">Amount (£)</th>' +
+                      '<th class="px-4 py-2 text-right font-semibold">% of Total</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody class="divide-y divide-slate-100 bg-white">' + rowsHtml + '</tbody>' +
+                  '<tfoot class="bg-slate-50 border-t border-slate-200 text-xs font-bold text-slate-800">' +
+                    '<tr>' +
+                      '<td colspan="3" class="px-4 py-2 text-right">Subtotal (' + escapeHtml(title) + ')</td>' +
+                      '<td class="px-4 py-2 text-right tabular-nums">' + escapeHtml(formatGBP(total)) + '</td>' +
+                      '<td class="px-4 py-2 text-right tabular-nums">' + (total > 0 ? '100.0%' : '0.0%') + '</td>' +
+                    '</tr>' +
+                  '</tfoot>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderPnL(m) {
+        var incomeContainer = document.getElementById('pnlIncomeAccordions');
+        incomeContainer.innerHTML =
+          buildAccordionHtml('Income', 'Income', 'Turnover, training, consulting & client receipts', m.cats['Income'].items, 'in', m.cats['Income'].in) +
+          buildAccordionHtml('Interest income', 'Interest income', 'Business banking loyalty rewards & interest', m.cats['Interest income'].items, 'in', m.cats['Interest income'].in);
+
+        var expContainer = document.getElementById('pnlExpenseAccordions');
+        expContainer.innerHTML =
+          buildAccordionHtml('Direct Expenses', 'Direct Expenses', 'Subcontractors, cloud migration, transfers & gifts', m.cats['Direct Expenses'].items, 'out', m.cats['Direct Expenses'].out) +
+          buildAccordionHtml('Bank charges', 'Bank charges', 'Commission charges & interest charged', m.cats['Bank charges'].items, 'out', m.cats['Bank charges'].out);
+
+        document.getElementById('pnlTotalIncome').textContent = formatGBP(m.opIncome);
+        document.getElementById('pnlTotalExpenses').textContent = formatGBP(m.opExpenses);
+
+        var pnlNet = document.getElementById('pnlNetProfit');
+        pnlNet.textContent = formatGBP(m.netProfit);
+        pnlNet.className = 'text-2xl font-bold tabular-nums ' + (m.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400');
+
+        document.getElementById('pnlDirIn').textContent = formatGBP(m.cats["Director's Loan"].in);
+        document.getElementById('pnlDirOut').textContent = formatGBP(m.cats["Director's Loan"].out);
+        document.getElementById('pnlDirNet').textContent = formatGBP(m.dirLoanNet);
+
+        document.getElementById('pnlContraIn').textContent = formatGBP(m.cats['Contra'].in);
+        document.getElementById('pnlContraOut').textContent = formatGBP(m.cats['Contra'].out);
+        document.getElementById('pnlContraNet').textContent = formatGBP(m.contraNet);
+      }
+
+      // =====================================================================
+      // 5. MODAL & CSV EXPORT
+      // =====================================================================
+      function openAddModal() {
+        document.getElementById('modalTitle').textContent = 'Add Transaction';
+        document.getElementById('txEditIndex').value = '-1';
+        document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('txCat').value = 'Income';
+        document.getElementById('txDesc').value = '';
+        document.getElementById('txOut').value = '0';
+        document.getElementById('txIn').value = '0';
+        document.getElementById('modalError').classList.add('hidden');
+        document.getElementById('txModal').classList.remove('hidden');
+      }
+
+      function openEditModal(idx) {
+        var tx = transactions[idx];
+        if (!tx) return;
+        document.getElementById('modalTitle').textContent = 'Edit Transaction #' + tx.num;
+        document.getElementById('txEditIndex').value = String(idx);
+        document.getElementById('txDate').value = tx.date;
+        document.getElementById('txCat').value = normalizeCategory(tx.cat);
+        document.getElementById('txDesc').value = tx.desc;
+        document.getElementById('txOut').value = tx.out.toFixed(2);
+        document.getElementById('txIn').value = tx.in.toFixed(2);
+        document.getElementById('modalError').classList.add('hidden');
+        document.getElementById('txModal').classList.remove('hidden');
+      }
+
+      function deleteTransaction(idx) {
+        var tx = transactions[idx];
+        if (!tx) return;
+        openConfirm(
+          'Delete Transaction #' + tx.num + '?',
+          'This will remove "' + tx.desc.slice(0, 60) + '" and recalculate all balances and P&L totals.',
+          function () {
+            transactions.splice(idx, 1);
+            saveState();
+            renderAll();
+            showToast('Transaction deleted');
+          }
+        );
+      }
+
+      function closeModal() {
+        document.getElementById('txModal').classList.add('hidden');
+      }
+
+      function exportCSV() {
+        var ledger = computeLedger();
+        var headers = ['Num', 'Date', 'Description', 'Money out (GBP)', 'Money in (GBP)', 'Running Balance (GBP)', 'Category'];
+        var rows = ledger.map(function (tx) {
+          return [
+            tx.num,
+            tx.date,
+            '"' + String(tx.desc).replace(/"/g, '""') + '"',
+            tx.out.toFixed(2),
+            tx.in.toFixed(2),
+            tx.runningBalance.toFixed(2),
+            '"' + tx.cat + '"'
+          ].join(',');
+        });
+        var csv = [headers.join(',')].concat(rows).join('\n');
+        try {
+          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'LedgerLite_IT_Services_Ledger.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('CSV exported');
+        } catch (err) {
+          showToast('Export blocked by preview sandbox', true);
+        }
+      }
+
+      // =====================================================================
+      // 6. EVENT DELEGATION & INIT
+      // =====================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        renderAll();
+
+        // Tab Navigation
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].addEventListener('click', function () {
+            var target = this.getAttribute('data-tab');
+            for (var j = 0; j < navBtns.length; j++) navBtns[j].classList.remove('active');
+            this.classList.add('active');
+            ['dashboard', 'ledger', 'pnl', 'settings'].forEach(function (t) {
+              document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+            });
+          });
+        }
+
+        // Event Delegation for Ledger Table (Edit / Delete)
+        document.getElementById('ledgerTableBody').addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          var idx = parseInt(btn.getAttribute('data-idx'), 10);
+          var action = btn.getAttribute('data-action');
+          if (action === 'edit') openEditModal(idx);
+          if (action === 'delete') deleteTransaction(idx);
+        });
+
+        // Event Delegation for P&L Accordions
+        document.getElementById('tab-pnl').addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-acc-key]');
+          if (!btn) return;
+          var key = btn.getAttribute('data-acc-key');
+          openAccordions[key] = !openAccordions[key];
+          renderPnL(computeMetrics(computeLedger()));
+        });
+
+        // Expand All / Collapse All
+        document.getElementById('expandAllBtn').addEventListener('click', function () {
+          openAccordions['Income'] = true;
+          openAccordions['Interest income'] = true;
+          openAccordions['Direct Expenses'] = true;
+          openAccordions['Bank charges'] = true;
+          renderPnL(computeMetrics(computeLedger()));
+        });
+
+        document.getElementById('collapseAllBtn').addEventListener('click', function () {
+          openAccordions = {};
+          renderPnL(computeMetrics(computeLedger()));
+        });
+
+        // Modal Buttons
+        document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+        // Confirm Modal Buttons
+        document.getElementById('confirmCancelBtn').addEventListener('click', function () {
+          document.getElementById('confirmModal').classList.add('hidden');
+          pendingConfirmCallback = null;
+        });
+        document.getElementById('confirmOkBtn').addEventListener('click', function () {
+          document.getElementById('confirmModal').classList.add('hidden');
+          if (typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
+          pendingConfirmCallback = null;
+        });
+
+        // Save Transaction Form
+        document.getElementById('txForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var errEl = document.getElementById('modalError');
+          var idx = parseInt(document.getElementById('txEditIndex').value, 10);
+          var date = document.getElementById('txDate').value;
+          var cat = normalizeCategory(document.getElementById('txCat').value);
+          var desc = document.getElementById('txDesc').value.trim();
+          var outVal = parseFloat(document.getElementById('txOut').value) || 0;
+          var inVal = parseFloat(document.getElementById('txIn').value) || 0;
+
+          if (outVal < 0 || inVal < 0) {
+            errEl.textContent = 'Amounts cannot be negative.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (outVal === 0 && inVal === 0) {
+            errEl.textContent = 'Enter a value greater than 0 in Money in or Money out.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          if (idx >= 0 && transactions[idx]) {
+            transactions[idx] = { num: transactions[idx].num, date: date, desc: desc, out: outVal, in: inVal, cat: cat };
+            showToast('Transaction updated');
+          } else {
+            var maxNum = transactions.reduce(function (m, t) { return Math.max(m, t.num || 0); }, 1);
+            transactions.push({ num: maxNum + 1, date: date, desc: desc, out: outVal, in: inVal, cat: cat });
+            showToast('Transaction added');
+          }
+          saveState();
+          closeModal();
+          renderAll();
+        });
+
+        // Filters
+        ['filterSearch', 'filterCategory', 'filterDateFrom', 'filterDateTo'].forEach(function (id) {
+          var el = document.getElementById(id);
+          el.addEventListener('input', function () { renderLedgerTable(computeLedger()); });
+          el.addEventListener('change', function () { renderLedgerTable(computeLedger()); });
+        });
+
+        document.getElementById('clearFiltersBtn').addEventListener('click', function () {
+          document.getElementById('filterSearch').value = '';
+          document.getElementById('filterCategory').value = 'ALL';
+          document.getElementById('filterDateFrom').value = '';
+          document.getElementById('filterDateTo').value = '';
+          renderLedgerTable(computeLedger());
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+
+        // Settings
+        document.getElementById('saveOpeningBtn').addEventListener('click', function () {
+          var val = parseFloat(document.getElementById('openingBalanceInput').value);
+          if (isNaN(val)) {
+            showToast('Please enter a valid number', true);
+            return;
+          }
+          openingBalance = val;
+          saveState();
+          renderAll();
+          showToast('Opening balance updated to ' + formatGBP(val));
+        });
+
+        document.getElementById('resetDataBtn').addEventListener('click', function () {
+          openConfirm(
+            'Reset to Original Statement?',
+            'All edits will be replaced with the original 109 bank statement rows (Rows 2–110) and Opening Balance £2.61.',
+            function () {
+              transactions = cloneDefaults();
+              openingBalance = DEFAULT_OPENING_BALANCE;
+              openAccordions = {};
+              saveState();
+              renderAll();
+              showToast('Reset to original 109 transactions');
+            }
+          );
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
