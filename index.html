@@ -102,7 +102,7 @@
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -145,9 +145,9 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
@@ -178,6 +178,8 @@
     .btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-strong); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    .btn-excel { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .btn-excel:hover { background: var(--green); border-color: var(--green); color: #ffffff; }
     .btn-danger { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
     .btn-danger:hover { background: var(--red); border-color: var(--red); color: #ffffff; }
     .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
@@ -198,7 +200,7 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .main-container { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 20px; }
+    .main-container { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 20px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
@@ -215,13 +217,13 @@
 
     .kpi-grid-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }
 
     .kpi-card { padding: 16px 18px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .kpi-value { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
     .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
 
@@ -232,8 +234,7 @@
     .text-center { text-align: center; }
 
     .charts-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 20px; }
-    .charts-grid-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 960px) { .charts-grid, .charts-grid-bottom { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
 
     .chart-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .chart-title { margin: 0; font-size: 15px; font-weight: 700; }
@@ -338,13 +339,27 @@
     .sub-table tfoot td { background: var(--bg-subtle); font-weight: 800; color: var(--text-primary); border-top: 1px solid var(--border); padding: 9px 10px; }
 
     .pnl-total-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 800; background: var(--bg-subtle); border: 1px solid var(--border); }
-    .pnl-net-profit { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 14px; font-size: 17px; font-weight: 800; margin: 18px 0; border: 1px solid var(--border); }
+    .pnl-net-profit { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 14px; font-size: 16.5px; font-weight: 800; margin: 18px 0 26px; border: 1px solid var(--border); }
     .pnl-net-profit.profit { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
     .pnl-net-profit.loss { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
 
-    .reconciliation-box { border: 1px dashed var(--border-strong); border-radius: 14px; padding: 16px; background: var(--bg-subtle); }
-    .recon-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13.5px; border-bottom: 1px solid var(--border); }
-    .recon-row:last-child { border-bottom: none; padding-top: 10px; font-size: 15px; font-weight: 800; }
+    .bs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    @media (max-width: 860px) { .bs-grid { grid-template-columns: 1fr; } }
+
+    .bs-table { min-width: 100%; }
+    .bs-table thead th { font-size: 12px; padding: 11px 14px; }
+    .bs-table tbody td { padding: 10px 14px; font-size: 13px; }
+    .bs-group-row td { background: var(--bg-subtle); font-weight: 800; color: var(--text-primary); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .bs-total-row td { background: var(--accent-soft); font-weight: 800; color: var(--text-primary); font-size: 14px; border-top: 2px solid var(--border-strong); border-bottom: 2px solid var(--border-strong); }
+
+    .bs-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
 
     .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 
@@ -394,7 +409,7 @@
       .main-container { max-width: 100% !important; padding: 0 !important; }
       .card { box-shadow: none !important; border: 1px solid #94a3b8 !important; border-radius: 6px !important; }
       .table-wrap, .sub-table-wrap { overflow: visible !important; border: 1px solid #94a3b8 !important; }
-      table, .sub-table { min-width: 100% !important; }
+      table, .sub-table, .bs-table { min-width: 100% !important; }
       tr { break-inside: avoid; page-break-inside: avoid; }
       .col-actions { display: none !important; }
     }
@@ -408,14 +423,14 @@
           <div class="brand-logo" aria-hidden="true">LL</div>
           <div>
             <h1 class="brand-title">Ghafleks Limited</h1>
-            <p class="brand-subtitle">UK Sole Proprietorship Accounting Suite &bull; GBP (£)</p>
+            <p class="brand-subtitle">UK Sole Proprietorship Accounting Software &bull; GBP (£)</p>
           </div>
         </div>
 
         <nav class="nav-tabs" role="tablist" aria-label="Primary Navigation">
           <button class="nav-tab active" type="button" data-tab="dashboard" role="tab" aria-selected="true">Dashboard</button>
           <button class="nav-tab" type="button" data-tab="ledger" role="tab" aria-selected="false">General Ledger</button>
-          <button class="nav-tab" type="button" data-tab="pnl" role="tab" aria-selected="false">Income &amp; Expenditure</button>
+          <button class="nav-tab" type="button" data-tab="pnl" role="tab" aria-selected="false">Income &amp; Expenditure (P&amp;L) &amp; Balance Sheet</button>
           <button class="nav-tab" type="button" data-tab="settings" role="tab" aria-selected="false">Settings</button>
         </nav>
 
@@ -426,7 +441,7 @@
           </button>
           <button id="printPreviewTopBtn" type="button" class="btn" aria-label="Open print preview">Print Preview</button>
           <button id="printTopBtn" type="button" class="btn" aria-label="Print current report">Print</button>
-          <button id="exportCsvBtn" type="button" class="btn">Export CSV</button>
+          <button id="exportExcelTopBtn" type="button" class="btn btn-excel">Export Excel (.xls)</button>
           <button id="addTxTopBtn" type="button" class="btn btn-primary">+ Add Transaction</button>
         </div>
       </div>
@@ -436,7 +451,7 @@
       <div class="print-only-header">
         <div>
           <h2 style="margin:0; font-size:18px; font-weight:800;">Ghafleks Limited</h2>
-          <p style="margin:2px 0 0; font-size:11px;">UK Sole Proprietorship Accounting Suite &bull; GBP (£)</p>
+          <p style="margin:2px 0 0; font-size:11px;">UK Sole Proprietorship Accounting Software &bull; GBP (£)</p>
         </div>
         <div style="text-align:right; font-size:11px;">
           <strong id="printReportTitle">Financial Overview Dashboard</strong><br />
@@ -444,6 +459,7 @@
         </div>
       </div>
 
+      <!-- DASHBOARD TAB -->
       <section id="tab-dashboard" class="tab-panel active">
         <div class="kpi-grid-5">
           <div class="card card-hero kpi-card">
@@ -452,24 +468,24 @@
             <span class="kpi-sub">Opening: <strong id="kpiOpeningSub">&pound;2.61</strong></span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">Total Income</span>
+            <span class="kpi-label">Total Operating Income</span>
             <span id="kpiIncome" class="kpi-value text-green tabular-nums">&pound;0.00</span>
-            <span class="kpi-sub">Trading Income + Interest</span>
+            <span class="kpi-sub">Income + Interest income</span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">Total Expenditure</span>
+            <span class="kpi-label">Total Operating Expenditure</span>
             <span id="kpiExpense" class="kpi-value text-red tabular-nums">&pound;0.00</span>
             <span class="kpi-sub">Direct, Bank &amp; Loan Interest</span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">Net Profit / Loss</span>
+            <span class="kpi-label">Net Surplus (Profit for the Year)</span>
             <span id="kpiProfit" class="kpi-value tabular-nums">&pound;0.00</span>
             <span id="kpiMarginSub" class="kpi-sub">Operating margin: 0.0%</span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">Director&apos;s Loan &amp; Borrowings</span>
-            <span id="kpiBorrowingsNet" class="kpi-value tabular-nums">&pound;0.00</span>
-            <span class="kpi-sub">Balance Sheet net movement</span>
+            <span class="kpi-label">Director&apos;s Loan Net</span>
+            <span id="kpiDirectorLoanNet" class="kpi-value tabular-nums">&pound;0.00</span>
+            <span class="kpi-sub">Balance Sheet payable (In &minus; Out)</span>
           </div>
         </div>
 
@@ -477,12 +493,12 @@
           <div class="card">
             <div class="chart-header">
               <div>
-                <h2 class="chart-title">Monthly Income vs Expenses</h2>
+                <h2 class="chart-title">Monthly Income vs Expenditure</h2>
                 <span class="chart-sub">Operating cash flows grouped by month (hover bars for exact &pound;)</span>
               </div>
               <div class="chart-legend">
                 <span><i class="legend-dot" style="background:#10b981;"></i>Income</span>
-                <span><i class="legend-dot" style="background:#f43f5e;"></i>Expenses</span>
+                <span><i class="legend-dot" style="background:#f43f5e;"></i>Expenditure</span>
               </div>
             </div>
             <div id="chartMonthlyBars" class="svg-chart-wrap"></div>
@@ -491,37 +507,26 @@
           <div class="card">
             <div class="chart-header">
               <div>
-                <h2 class="chart-title">Running Bank Balance (&pound;)</h2>
-                <span class="chart-sub">Excel-style running balance progression</span>
-              </div>
-            </div>
-            <div id="chartBalanceLine" class="svg-chart-wrap"></div>
-          </div>
-        </div>
-
-        <div class="charts-grid-bottom">
-          <div class="card">
-            <div class="chart-header">
-              <div>
-                <h2 class="chart-title">Expense Category Breakdown</h2>
+                <h2 class="chart-title">Expense Breakdown</h2>
                 <span class="chart-sub">Direct Expenses, Bank charges &amp; Interest on Loan</span>
               </div>
             </div>
             <div id="chartExpenseDonut" class="svg-chart-wrap"></div>
           </div>
+        </div>
 
-          <div class="card">
-            <div class="chart-header">
-              <div>
-                <h2 class="chart-title">Monthly Cash Flow Summary</h2>
-                <span class="chart-sub">Operating income vs expenditure by month</span>
-              </div>
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">Monthly Cash Flow Summary</h2>
+              <span class="chart-sub">Operating income vs expenditure by month (Director&apos;s Loan &amp; Loans excluded)</span>
             </div>
-            <div id="dashboardMonthlySummary"></div>
           </div>
+          <div id="dashboardMonthlySummary"></div>
         </div>
       </section>
 
+      <!-- GENERAL LEDGER TAB -->
       <section id="tab-ledger" class="tab-panel">
         <div class="card">
           <div class="filter-bar no-print">
@@ -551,15 +556,17 @@
               <label class="field-label" for="dateTo">Date To</label>
               <input id="dateTo" type="date" class="input" />
             </div>
-            <button id="clearFiltersBtn" type="button" class="btn">Clear</button>
+            <button id="clearFiltersBtn" type="button" class="btn">Clear Filters</button>
           </div>
 
           <div class="ledger-summary-strip">
             <span>Showing <strong id="ledgerShownCount">0</strong> of <strong id="ledgerTotalCount">0</strong> entries</span>
-            <div style="display:flex; flex-wrap:wrap; gap:14px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
               <span>Filtered Out: <strong id="ledgerFilteredOut" class="text-red tabular-nums">&pound;0.00</strong></span>
               <span>Filtered In: <strong id="ledgerFilteredIn" class="text-green tabular-nums">&pound;0.00</strong></span>
-              <span>Opening Balance: <strong id="ledgerOpeningLabel" class="tabular-nums">&pound;2.61</strong></span>
+              <span>Opening: <strong id="ledgerOpeningLabel" class="tabular-nums">&pound;2.61</strong></span>
+              <button id="exportCsvLedgerBtn" type="button" class="btn btn-sm no-print">Export CSV</button>
+              <button id="exportExcelLedgerBtn" type="button" class="btn btn-excel btn-sm no-print">Export Excel (.xls)</button>
             </div>
           </div>
 
@@ -583,24 +590,26 @@
         </div>
       </section>
 
+      <!-- INCOME & EXPENDITURE (P&L) & BALANCE SHEET TAB -->
       <section id="tab-pnl" class="tab-panel">
         <div class="card">
           <div class="pnl-header">
             <div>
               <h2 style="margin:0; font-size:20px; font-weight:800;">Income &amp; Expenditure (P&amp;L) &amp; Balance Sheet</h2>
               <p style="margin:4px 0 0; font-size:13px; color:var(--text-muted);">
-                Loans are recognized on the Balance Sheet; Interest on Loan is recognized as Expenditure. Click any category to expand details.
+                All Director&apos;s Loan and Loan transactions are excluded from P&amp;L and reported on the Balance Sheet. Interest on Loan is treated as Expenditure.
               </p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
               <button id="toggleAllAccordionsBtn" type="button" class="btn">Expand All</button>
+              <button id="exportExcelPnlBtn" type="button" class="btn btn-excel">Export to Excel (.xls)</button>
               <button id="printPreviewPnlBtn" type="button" class="btn">Print Preview</button>
-              <button id="printPnlBtn" type="button" class="btn btn-primary">Print P&amp;L</button>
+              <button id="printPnlBtn" type="button" class="btn btn-primary">Print</button>
             </div>
           </div>
 
           <div class="pnl-section">
-            <h3 class="pnl-section-title">Operating Income</h3>
+            <h3 class="pnl-section-title">Operating Income (Click any row to expand breakdown)</h3>
             <div id="pnlIncomeAccordions"></div>
             <div class="pnl-total-row">
               <span>Total Operating Income</span>
@@ -609,7 +618,7 @@
           </div>
 
           <div class="pnl-section">
-            <h3 class="pnl-section-title">Operating Expenditure (incl. Interest on Loan)</h3>
+            <h3 class="pnl-section-title">Operating Expenditure (Click any row to expand breakdown)</h3>
             <div id="pnlExpenseAccordions"></div>
             <div class="pnl-total-row">
               <span>Total Operating Expenditure</span>
@@ -618,44 +627,48 @@
           </div>
 
           <div id="pnlNetRow" class="pnl-net-profit profit">
-            <span id="pnlNetLabel">Net Profit</span>
+            <span id="pnlNetLabel">NET SURPLUS (PROFIT FOR THE YEAR)</span>
             <span id="pnlNetValue" class="tabular-nums">&pound;0.00</span>
           </div>
 
-          <div class="pnl-section" style="margin-top:26px;">
-            <h3 class="pnl-section-title">Balance Sheet &amp; Non-Trading Movements (Excluded from P&amp;L)</h3>
-            <div id="pnlNonPnlAccordions"></div>
+          <div class="pnl-section" style="margin-top:8px;">
+            <div class="bs-status-bar">
+              <h3 class="pnl-section-title" style="margin:0;">Balance Sheet</h3>
+              <span id="bsCheckBadge" class="badge badge-income">Balanced</span>
+            </div>
 
-            <div class="reconciliation-box" style="margin-top:12px;">
-              <div class="recon-row">
-                <span>Opening Bank Balance</span>
-                <span id="reconOpening" class="tabular-nums">&pound;2.61</span>
+            <div class="bs-grid">
+              <!-- TABLE 1: ASSETS -->
+              <div class="table-wrap">
+                <table class="bs-table">
+                  <thead>
+                    <tr>
+                      <th>ASSETS</th>
+                      <th class="text-right">Amount (Pounds)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bsAssetsBody"></tbody>
+                </table>
               </div>
-              <div class="recon-row">
-                <span>+ Net Profit / (Loss) from P&amp;L</span>
-                <span id="reconProfit" class="tabular-nums">&pound;0.00</span>
-              </div>
-              <div class="recon-row">
-                <span>+ Loan Liability Net Movement (In &minus; Out)</span>
-                <span id="reconBorrowLoan" class="tabular-nums">&pound;0.00</span>
-              </div>
-              <div class="recon-row">
-                <span>+ Director&apos;s Loan Net Movement (In &minus; Out)</span>
-                <span id="reconLoan" class="tabular-nums">&pound;0.00</span>
-              </div>
-              <div class="recon-row">
-                <span>+ Contra Net Movement (In &minus; Out)</span>
-                <span id="reconContra" class="tabular-nums">&pound;0.00</span>
-              </div>
-              <div class="recon-row">
-                <span>= Closing Bank Balance</span>
-                <span id="reconClosing" class="tabular-nums">&pound;0.00</span>
+
+              <!-- TABLE 2: EQUITY & LIABILITIES -->
+              <div class="table-wrap">
+                <table class="bs-table">
+                  <thead>
+                    <tr>
+                      <th>EQUITY &amp; LIABILITIES</th>
+                      <th class="text-right">Amount (Pounds)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bsEquityBody"></tbody>
+                </table>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- SETTINGS TAB -->
       <section id="tab-settings" class="tab-panel">
         <div class="settings-grid">
           <div class="card">
@@ -675,20 +688,20 @@
           <div class="card">
             <h2 style="margin:0 0 6px; font-size:17px; font-weight:800;">Data Management</h2>
             <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">
-              Restore the exact 109 bank statement rows (Rows 2&ndash;110) with Row 3 classified as <strong>Loan</strong> (Balance Sheet) and Interest Charged rows as <strong>Interest on Loan</strong> (Expenditure).
+              Restore the exact 109 bank statement rows (Num 2&ndash;110) with Row 3 as <strong>Loan</strong> and Rows 6 &amp; 14 as <strong>Interest on Loan</strong>.
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button id="resetDataBtn" type="button" class="btn btn-danger">Reset Data to Default</button>
-              <button id="exportCsvSettingsBtn" type="button" class="btn">Export CSV Backup</button>
+              <button id="resetDataBtn" type="button" class="btn btn-danger">Reset to Default</button>
+              <button id="exportExcelSettingsBtn" type="button" class="btn btn-excel">Export Excel (.xls)</button>
             </div>
           </div>
 
           <div class="card">
             <h2 style="margin:0 0 6px; font-size:17px; font-weight:800;">Accounting Policy Notes</h2>
             <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:13px; line-height:1.6;">
-              <li><strong>Loan</strong> &amp; <strong>Director&apos;s Loan</strong> are Balance Sheet liabilities/equity movements and are excluded from P&amp;L Income &amp; Expenditure.</li>
-              <li><strong>Interest on Loan</strong> (including Interest Charged rows #6 and #14) is recorded as Operating Expenditure in the P&amp;L.</li>
-              <li><strong>Contra</strong> entries represent pass-through refunds/reversals excluded from P&amp;L.</li>
+              <li><strong>Director&apos;s Loan</strong> &amp; <strong>Loan</strong> are excluded from the Income &amp; Expenditure (P&amp;L) Statement and reported under Current Liabilities on the Balance Sheet.</li>
+              <li><strong>Interest on Loan</strong> (Rows #6 &amp; #14) is recorded as Operating Expenditure in the P&amp;L.</li>
+              <li><strong>Excel Export (.xls)</strong> creates a native 3-sheet workbook: <em>Income Statement (P&amp;L)</em>, <em>Balance Sheet</em>, and <em>General Ledger</em>.</li>
             </ul>
           </div>
         </div>
@@ -696,10 +709,11 @@
     </main>
 
     <footer class="app-footer no-print">
-      Ghafleks Limited &bull; UK Sole Proprietorship Accounting Suite &bull; GBP (&pound;) &bull; Self-contained, zero external dependencies.
+      Ghafleks Limited &bull; UK Sole Proprietorship Accounting Software &bull; GBP (&pound;) &bull; Zero external dependencies.
     </footer>
   </div>
 
+  <!-- ADD / EDIT TRANSACTION MODAL -->
   <div id="txModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -753,6 +767,7 @@
     </div>
   </div>
 
+  <!-- A4 PRINT PREVIEW MODAL -->
   <div id="printPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
     <div class="preview-modal-card">
       <div class="preview-toolbar">
@@ -783,9 +798,9 @@
 
       var DEFAULT_OPENING_BALANCE = 2.61;
       var OPENING_BALANCE = DEFAULT_OPENING_BALANCE;
-      var STORAGE_TX = "ledgerlite_tx_v6";
-      var STORAGE_OPENING = "ledgerlite_opening_v6";
-      var STORAGE_THEME = "ledgerlite_theme_v6";
+      var STORAGE_TX = "ledgerlite_tx_v7";
+      var STORAGE_OPENING = "ledgerlite_opening_v7";
+      var STORAGE_THEME = "ledgerlite_theme_v7";
       var memoryStore = {};
 
       var INITIAL_TRANSACTIONS = [
@@ -930,6 +945,19 @@
           .replace(/'/g, "&#39;");
       }
 
+      function escapeXml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function round2(n) {
+        return Math.round((Number(n) || 0) * 100) / 100;
+      }
+
       function formatGBP(val) {
         var num = Number(val) || 0;
         var sign = num < 0 ? "-" : "";
@@ -984,7 +1012,7 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           el.classList.remove("open");
-        }, 3000);
+        }, 3200);
       }
 
       function loadState() {
@@ -1004,7 +1032,14 @@
           } catch (err) {}
         }
         transactions = INITIAL_TRANSACTIONS.map(function (t) {
-          return { num: t.num, date: t.date, description: t.description, out: Number(t.out) || 0, inAmt: Number(t.inAmt) || 0, category: t.category };
+          return {
+            num: t.num,
+            date: t.date,
+            description: t.description,
+            out: Number(t.out) || 0,
+            inAmt: Number(t.inAmt) || 0,
+            category: t.category
+          };
         });
       }
 
@@ -1015,7 +1050,7 @@
       function computeRunningBalances() {
         var balance = OPENING_BALANCE;
         return transactions.map(function (t) {
-          balance = Math.round((balance + (Number(t.inAmt) || 0) - (Number(t.out) || 0)) * 100) / 100;
+          balance = round2(balance + (Number(t.inAmt) || 0) - (Number(t.out) || 0));
           return {
             num: t.num,
             date: t.date,
@@ -1028,6 +1063,61 @@
             normCat: normalizeCategory(t.category)
           };
         });
+      }
+
+      function calculateStatements(rows) {
+        var income = 0, interestInc = 0;
+        var directExp = 0, bankCharges = 0, interestOnLoan = 0;
+        var loanIn = 0, loanOut = 0;
+        var dirIn = 0, dirOut = 0;
+        var contraIn = 0, contraOut = 0;
+        var monthly = {};
+
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var ym = r.isoDate ? r.isoDate.slice(0, 7) : "Other";
+          if (!monthly[ym]) monthly[ym] = { inc: 0, exp: 0 };
+
+          if (r.normCat === "Income") { income += r.inAmt; monthly[ym].inc += r.inAmt; }
+          else if (r.normCat === "Interest income") { interestInc += r.inAmt; monthly[ym].inc += r.inAmt; }
+          else if (r.normCat === "Direct Expenses") { directExp += r.out; monthly[ym].exp += r.out; }
+          else if (r.normCat === "Bank charges") { bankCharges += r.out; monthly[ym].exp += r.out; }
+          else if (r.normCat === "Interest on Loan") { interestOnLoan += r.out; monthly[ym].exp += r.out; }
+          else if (r.normCat === "Loan") { loanIn += r.inAmt; loanOut += r.out; }
+          else if (r.normCat === "Director's Loan") { dirIn += r.inAmt; dirOut += r.out; }
+          else if (r.normCat === "Contra") { contraIn += r.inAmt; contraOut += r.out; }
+        }
+
+        var totalIncome = round2(income + interestInc);
+        var totalExpense = round2(directExp + bankCharges + interestOnLoan);
+        var netSurplus = round2(totalIncome - totalExpense);
+        var directorNet = round2(dirIn - dirOut);
+        var loanNet = round2(loanIn - loanOut);
+        var contraNet = round2(contraIn - contraOut);
+        var closingBank = rows.length ? rows[rows.length - 1].balance : round2(OPENING_BALANCE);
+        var totalAssets = closingBank;
+        var totalEquityLiabilities = round2(OPENING_BALANCE + netSurplus + directorNet + loanNet + contraNet);
+        var isBalanced = Math.abs(totalAssets - totalEquityLiabilities) < 0.01;
+
+        return {
+          openingBalance: round2(OPENING_BALANCE),
+          income: round2(income),
+          interestInc: round2(interestInc),
+          totalIncome: totalIncome,
+          directExp: round2(directExp),
+          bankCharges: round2(bankCharges),
+          interestOnLoan: round2(interestOnLoan),
+          totalExpense: totalExpense,
+          netSurplus: netSurplus,
+          directorNet: directorNet,
+          loanNet: loanNet,
+          contraNet: contraNet,
+          closingBank: closingBank,
+          totalAssets: totalAssets,
+          totalEquityLiabilities: totalEquityLiabilities,
+          isBalanced: isBalanced,
+          monthly: monthly
+        };
       }
 
       function applyTheme(theme) {
@@ -1074,33 +1164,157 @@
         }
       }
 
-      function buildPreviewSheet(mode) {
-        var rows = computeRunningBalances();
-        var income = 0, interestInc = 0, directExp = 0, bankCharges = 0, interestOnLoan = 0;
-        var loanIn = 0, loanOut = 0, dirIn = 0, dirOut = 0, contraIn = 0, contraOut = 0;
-        var monthly = {};
+      /* ZERO-DEPENDENCY MULTI-SHEET EXCEL EXPORT (.xls SpreadsheetML XML) */
+      function xmlCell(val, type, styleId) {
+        var t = type || "String";
+        var s = styleId ? " ss:StyleID=\"" + styleId + "\"" : "";
+        var content = t === "Number" ? String(Number(val) || 0) : escapeXml(val);
+        return "<Cell" + s + "><Data ss:Type=\"" + t + "\">" + content + "</Data></Cell>";
+      }
 
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          var ym = r.isoDate ? r.isoDate.slice(0, 7) : "Other";
-          if (!monthly[ym]) monthly[ym] = { inc: 0, exp: 0 };
-          if (r.normCat === "Income") { income += r.inAmt; monthly[ym].inc += r.inAmt; }
-          else if (r.normCat === "Interest income") { interestInc += r.inAmt; monthly[ym].inc += r.inAmt; }
-          else if (r.normCat === "Direct Expenses") { directExp += r.out; monthly[ym].exp += r.out; }
-          else if (r.normCat === "Bank charges") { bankCharges += r.out; monthly[ym].exp += r.out; }
-          else if (r.normCat === "Interest on Loan") { interestOnLoan += r.out; monthly[ym].exp += r.out; }
-          else if (r.normCat === "Loan") { loanIn += r.inAmt; loanOut += r.out; }
-          else if (r.normCat === "Director's Loan") { dirIn += r.inAmt; dirOut += r.out; }
-          else if (r.normCat === "Contra") { contraIn += r.inAmt; contraOut += r.out; }
+      function exportToExcel() {
+        var rows = computeRunningBalances();
+        var st = calculateStatements(rows);
+
+        var pnlRows = [
+          "<Row>" + xmlCell("Ghafleks Limited — Income Statement (P&L)", "String", "sTitle") + xmlCell("", "String", "sTitle") + "</Row>",
+          "<Row>" + xmlCell("UK Sole Proprietorship | Currency: GBP (£) | Excludes Director's Loan & Loans", "String", "sSub") + xmlCell("", "String", "sSub") + "</Row>",
+          "<Row></Row>",
+          "<Row>" + xmlCell("Category", "String", "sHeader") + xmlCell("Amount (£)", "String", "sHeaderRight") + "</Row>",
+          "<Row>" + xmlCell("OPERATING INCOME", "String", "sGroup") + xmlCell("", "String", "sGroup") + "</Row>",
+          "<Row>" + xmlCell("Income", "String") + xmlCell(st.income, "Number", "sMoney") + "</Row>",
+          "<Row>" + xmlCell("Interest income", "String") + xmlCell(st.interestInc, "Number", "sMoney") + "</Row>",
+          "<Row>" + xmlCell("Total Operating Income", "String", "sTotal") + xmlCell(st.totalIncome, "Number", "sTotalMoney") + "</Row>",
+          "<Row></Row>",
+          "<Row>" + xmlCell("OPERATING EXPENDITURE", "String", "sGroup") + xmlCell("", "String", "sGroup") + "</Row>",
+          "<Row>" + xmlCell("Direct Expenses", "String") + xmlCell(st.directExp, "Number", "sMoney") + "</Row>",
+          "<Row>" + xmlCell("Bank charges", "String") + xmlCell(st.bankCharges, "Number", "sMoney") + "</Row>",
+          "<Row>" + xmlCell("Interest on Loan", "String") + xmlCell(st.interestOnLoan, "Number", "sMoney") + "</Row>",
+          "<Row>" + xmlCell("Total Operating Expenditure", "String", "sTotal") + xmlCell(st.totalExpense, "Number", "sTotalMoney") + "</Row>",
+          "<Row></Row>",
+          "<Row>" + xmlCell("NET SURPLUS (PROFIT FOR THE YEAR)", "String", "sGrand") + xmlCell(st.netSurplus, "Number", "sGrandMoney") + "</Row>"
+        ].join("");
+
+        var bsRows = [
+          "<Row>" + xmlCell("Ghafleks Limited — Balance Sheet", "String", "sTitle") + xmlCell("", "String", "sTitle") + "</Row>",
+          "<Row>" + xmlCell("UK Sole Proprietorship | Currency: GBP (£)", "String", "sSub") + xmlCell("", "String", "sSub") + "</Row>",
+          "<Row></Row>",
+          "<Row>" + xmlCell("ASSETS", "String", "sHeader") + xmlCell("Amount (Pounds)", "String", "sHeaderRight") + "</Row>",
+          "<Row>" + xmlCell("Current Assets", "String", "sGroup") + xmlCell("", "String", "sGroup") + "</Row>",
+          "<Row>" + xmlCell("Cash at Bank (Closing Bank Statement Balance)", "String") + xmlCell(st.closingBank, "Number", "sMoney") + "</Row>",
+          "<Row>" + xmlCell("TOTAL ASSETS", "String", "sGrand") + xmlCell(st.totalAssets, "Number", "sGrandMoney") + "</Row>",
+          "<Row></Row>",
+          "<Row>" + xmlCell("EQUITY & LIABILITIES", "String", "sHeader") + xmlCell("Amount (Pounds)", "String", "sHeaderRight") + "</Row>",
+          "<Row>" + xmlCell("Equity / Accumulated Reserves", "String", "sGroup") + xmlCell("", "String", "sGroup") + "</Row>",
+          "<Row>" + xmlCell("Retained Surplus (Profit from Income & Expenditure)", "String") + xmlCell(st.netSurplus, "Number", "sMoney") + "</Row>"
+        ];
+
+        if (Math.abs(st.openingBalance) >= 0.005) {
+          bsRows.push("<Row>" + xmlCell("Opening Capital / Bank Balance b/f", "String") + xmlCell(st.openingBalance, "Number", "sMoney") + "</Row>");
         }
 
-        var totalInc = income + interestInc;
-        var totalExp = directExp + bankCharges + interestOnLoan;
-        var netProfit = totalInc - totalExp;
-        var loanNet = loanIn - loanOut;
-        var dirNet = dirIn - dirOut;
-        var contraNet = contraIn - contraOut;
-        var closing = rows.length ? rows[rows.length - 1].balance : OPENING_BALANCE;
+        bsRows.push("<Row>" + xmlCell("Current Liabilities", "String", "sGroup") + xmlCell("", "String", "sGroup") + "</Row>");
+        bsRows.push("<Row>" + xmlCell("Director's Current Account (Net Loan Payable) (Inflows less Outflows)", "String") + xmlCell(st.directorNet, "Number", "sMoney") + "</Row>");
+        if (Math.abs(st.loanNet) >= 0.005) {
+          bsRows.push("<Row>" + xmlCell("External Loan Payable (Net Movement)", "String") + xmlCell(st.loanNet, "Number", "sMoney") + "</Row>");
+        }
+        if (Math.abs(st.contraNet) >= 0.005) {
+          bsRows.push("<Row>" + xmlCell("Contra Clearing Account", "String") + xmlCell(st.contraNet, "Number", "sMoney") + "</Row>");
+        }
+        bsRows.push("<Row>" + xmlCell("TOTAL EQUITY & LIABILITIES", "String", "sGrand") + xmlCell(st.totalEquityLiabilities, "Number", "sGrandMoney") + "</Row>");
+
+        var glRows = [
+          "<Row>" + xmlCell("Num", "String", "sHeader") + xmlCell("Date", "String", "sHeader") + xmlCell("Description", "String", "sHeader") + xmlCell("Category", "String", "sHeader") + xmlCell("Money Out (£)", "String", "sHeaderRight") + xmlCell("Money In (£)", "String", "sHeaderRight") + xmlCell("Balance (£)", "String", "sHeaderRight") + "</Row>",
+          "<Row>" + xmlCell(1, "Number") + xmlCell("Opening", "String") + xmlCell("Opening Bank Balance b/f", "String", "sGroup") + xmlCell("Opening", "String") + xmlCell(0, "Number", "sMoney") + xmlCell(0, "Number", "sMoney") + xmlCell(st.openingBalance, "Number", "sMoney") + "</Row>"
+        ];
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          glRows.push(
+            "<Row>" +
+            xmlCell(r.num, "Number") +
+            xmlCell(r.date, "String") +
+            xmlCell(r.description, "String") +
+            xmlCell(r.category, "String") +
+            xmlCell(r.out, "Number", "sMoney") +
+            xmlCell(r.inAmt, "Number", "sMoney") +
+            xmlCell(r.balance, "Number", "sMoney") +
+            "</Row>"
+          );
+        }
+
+        var xml = [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<?mso-application progid=\"Excel.Sheet\"?>",
+          "<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">",
+          "  <Styles>",
+          "    <Style ss:ID=\"Default\" ss:Name=\"Normal\"><Font ss:FontName=\"Calibri\" ss:Size=\"11\" ss:Color=\"#0F172A\"/></Style>",
+          "    <Style ss:ID=\"sTitle\"><Font ss:FontName=\"Calibri\" ss:Size=\"14\" ss:Bold=\"1\" ss:Color=\"#0F172A\"/></Style>",
+          "    <Style ss:ID=\"sSub\"><Font ss:FontName=\"Calibri\" ss:Size=\"10\" ss:Italic=\"1\" ss:Color=\"#475569\"/></Style>",
+          "    <Style ss:ID=\"sHeader\"><Font ss:Bold=\"1\" ss:Color=\"#FFFFFF\"/><Interior ss:Color=\"#1E293B\" ss:Pattern=\"Solid\"/></Style>",
+          "    <Style ss:ID=\"sHeaderRight\"><Font ss:Bold=\"1\" ss:Color=\"#FFFFFF\"/><Interior ss:Color=\"#1E293B\" ss:Pattern=\"Solid\"/><Alignment ss:Horizontal=\"Right\"/></Style>",
+          "    <Style ss:ID=\"sGroup\"><Font ss:Bold=\"1\" ss:Color=\"#0F172A\"/><Interior ss:Color=\"#F1F5F9\" ss:Pattern=\"Solid\"/></Style>",
+          "    <Style ss:ID=\"sMoney\"><NumberFormat ss:Format=\"&quot;\u00a3&quot;#,##0.00;[Red]-&quot;\u00a3&quot;#,##0.00\"/></Style>",
+          "    <Style ss:ID=\"sTotal\"><Font ss:Bold=\"1\"/><Interior ss:Color=\"#F8FAFC\" ss:Pattern=\"Solid\"/></Style>",
+          "    <Style ss:ID=\"sTotalMoney\"><Font ss:Bold=\"1\"/><Interior ss:Color=\"#F8FAFC\" ss:Pattern=\"Solid\"/><NumberFormat ss:Format=\"&quot;\u00a3&quot;#,##0.00;[Red]-&quot;\u00a3&quot;#,##0.00\"/></Style>",
+          "    <Style ss:ID=\"sGrand\"><Font ss:Bold=\"1\" ss:Color=\"#1E1B4B\"/><Interior ss:Color=\"#E0E7FF\" ss:Pattern=\"Solid\"/></Style>",
+          "    <Style ss:ID=\"sGrandMoney\"><Font ss:Bold=\"1\" ss:Color=\"#1E1B4B\"/><Interior ss:Color=\"#E0E7FF\" ss:Pattern=\"Solid\"/><NumberFormat ss:Format=\"&quot;\u00a3&quot;#,##0.00;[Red]-&quot;\u00a3&quot;#,##0.00\"/></Style>",
+          "  </Styles>",
+          "  <Worksheet ss:Name=\"Income Statement (P&amp;L)\"><Table><Column ss:Width=\"320\"/><Column ss:Width=\"140\"/>" + pnlRows + "</Table></Worksheet>",
+          "  <Worksheet ss:Name=\"Balance Sheet\"><Table><Column ss:Width=\"380\"/><Column ss:Width=\"150\"/>" + bsRows.join("") + "</Table></Worksheet>",
+          "  <Worksheet ss:Name=\"General Ledger\"><Table><Column ss:Width=\"50\"/><Column ss:Width=\"85\"/><Column ss:Width=\"360\"/><Column ss:Width=\"120\"/><Column ss:Width=\"105\"/><Column ss:Width=\"105\"/><Column ss:Width=\"110\"/>" + glRows.join("") + "</Table></Worksheet>",
+          "</Workbook>"
+        ].join("\n");
+
+        try {
+          var blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "LedgerLite_IT_Services_Accounts.xls";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Excel workbook exported with 3 sheets (P&L, Balance Sheet, Ledger).");
+        } catch (err) {
+          showToast("Excel download failed in this sandbox.", true);
+        }
+      }
+
+      function exportCsv() {
+        var rows = computeRunningBalances();
+        var lines = [["Num", "Date", "Description", "Category", "Money Out GBP", "Money In GBP", "Balance GBP"].join(",")];
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          lines.push([
+            r.num,
+            r.date,
+            "\"" + String(r.description).replace(/"/g, "\"\"") + "\"",
+            "\"" + String(r.category).replace(/"/g, "\"\"") + "\"",
+            r.out.toFixed(2),
+            r.inAmt.toFixed(2),
+            r.balance.toFixed(2)
+          ].join(","));
+        }
+        try {
+          var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "LedgerLite_IT_Services_General_Ledger.csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("CSV exported successfully.");
+        } catch (err) {
+          showToast("CSV download failed in this sandbox.", true);
+        }
+      }
+
+      function buildPreviewSheet(mode) {
+        var rows = computeRunningBalances();
+        var st = calculateStatements(rows);
         var nowStr = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
         var reportNames = {
           pnl: "Income & Expenditure (P&L) & Balance Sheet",
@@ -1110,48 +1324,63 @@
 
         var html = [
           "<div class=\"a4-header\">",
-          "  <div><h2>Ghafleks Limited</h2><div style=\"font-size:11px; color:#475569;\">UK Sole Proprietorship Accounting Suite &bull; GBP (&pound;)</div></div>",
+          "  <div><h2>Ghafleks Limited</h2><div style=\"font-size:11px; color:#475569;\">UK Sole Proprietorship Accounting Software &bull; GBP (&pound;)</div></div>",
           "  <div style=\"text-align:right; font-size:10.5px; color:#334155;\"><strong>" + escapeHtml(reportNames[mode] || "Report") + "</strong><br/>Previewed: " + escapeHtml(nowStr) + "</div>",
           "</div>"
         ];
 
         if (mode === "pnl") {
           html.push("<div class=\"a4-kpi-row\">");
-          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Total Operating Income</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(totalInc)) + "</div></div>");
-          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Total Expenditure</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(totalExp)) + "</div></div>");
-          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">" + (netProfit >= 0 ? "Net Profit" : "Net Loss") + "</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(netProfit)) + "</div></div>");
+          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Total Operating Income</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(st.totalIncome)) + "</div></div>");
+          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Total Operating Expenditure</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(st.totalExpense)) + "</div></div>");
+          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Net Surplus (Profit)</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(st.netSurplus)) + "</div></div>");
           html.push("</div>");
-          html.push("<h3>Operating Income &amp; Expenditure (P&amp;L)</h3>");
+          html.push("<h3>Income &amp; Expenditure (P&amp;L)</h3>");
           html.push("<table><thead><tr><th>Category</th><th class=\"text-right\">Amount (&pound;)</th></tr></thead><tbody>");
-          html.push("<tr><td>Income</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(income)) + "</td></tr>");
-          html.push("<tr><td>Interest income</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(interestInc)) + "</td></tr>");
-          html.push("<tr style=\"background:#f8fafc; font-weight:700;\"><td>Total Operating Income</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(totalInc)) + "</td></tr>");
-          html.push("<tr><td>Direct Expenses</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(directExp)) + "</td></tr>");
-          html.push("<tr><td>Bank charges</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(bankCharges)) + "</td></tr>");
-          html.push("<tr><td>Interest on Loan</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(interestOnLoan)) + "</td></tr>");
-          html.push("<tr style=\"background:#f8fafc; font-weight:700;\"><td>Total Operating Expenditure</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(totalExp)) + "</td></tr>");
-          html.push("<tr style=\"background:#f1f5f9; font-weight:800;\"><td>" + (netProfit >= 0 ? "Net Profit" : "Net Loss") + "</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(netProfit)) + "</td></tr>");
+          html.push("<tr><td>Income</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.income)) + "</td></tr>");
+          html.push("<tr><td>Interest income</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.interestInc)) + "</td></tr>");
+          html.push("<tr style=\"background:#f8fafc; font-weight:700;\"><td>Total Operating Income</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.totalIncome)) + "</td></tr>");
+          html.push("<tr><td>Direct Expenses</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.directExp)) + "</td></tr>");
+          html.push("<tr><td>Bank charges</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.bankCharges)) + "</td></tr>");
+          html.push("<tr><td>Interest on Loan</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.interestOnLoan)) + "</td></tr>");
+          html.push("<tr style=\"background:#f8fafc; font-weight:700;\"><td>Total Operating Expenditure</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.totalExpense)) + "</td></tr>");
+          html.push("<tr style=\"background:#e0e7ff; font-weight:800;\"><td>NET SURPLUS (PROFIT FOR THE YEAR)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.netSurplus)) + "</td></tr>");
           html.push("</tbody></table>");
-          html.push("<h3>Balance Sheet Reconciliation</h3>");
-          html.push("<table><thead><tr><th>Line Item</th><th class=\"text-right\">Amount (&pound;)</th></tr></thead><tbody>");
-          html.push("<tr><td>Opening Bank Balance</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(OPENING_BALANCE)) + "</td></tr>");
-          html.push("<tr><td>+ Net Profit / (Loss)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(netProfit)) + "</td></tr>");
-          html.push("<tr><td>+ Loan Liability Net Movement</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(loanNet)) + "</td></tr>");
-          html.push("<tr><td>+ Director&apos;s Loan Net Movement</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(dirNet)) + "</td></tr>");
-          html.push("<tr><td>+ Contra Net Movement</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(contraNet)) + "</td></tr>");
-          html.push("<tr style=\"background:#f1f5f9; font-weight:800;\"><td>= Closing Bank Balance</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(closing)) + "</td></tr>");
+
+          html.push("<h3>Balance Sheet</h3>");
+          html.push("<table><thead><tr><th>ASSETS</th><th class=\"text-right\">Amount (Pounds)</th></tr></thead><tbody>");
+          html.push("<tr style=\"background:#f1f5f9; font-weight:700;\"><td colspan=\"2\">Current Assets</td></tr>");
+          html.push("<tr><td>Cash at Bank (Closing Bank Statement Balance)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.closingBank)) + "</td></tr>");
+          html.push("<tr style=\"background:#e0e7ff; font-weight:800;\"><td>TOTAL ASSETS</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.totalAssets)) + "</td></tr>");
+          html.push("</tbody></table>");
+
+          html.push("<table><thead><tr><th>EQUITY &amp; LIABILITIES</th><th class=\"text-right\">Amount (Pounds)</th></tr></thead><tbody>");
+          html.push("<tr style=\"background:#f1f5f9; font-weight:700;\"><td colspan=\"2\">Equity / Accumulated Reserves</td></tr>");
+          html.push("<tr><td>Retained Surplus (Profit from Income &amp; Expenditure)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.netSurplus)) + "</td></tr>");
+          if (Math.abs(st.openingBalance) >= 0.005) {
+            html.push("<tr><td>Opening Capital / Bank Balance b/f</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.openingBalance)) + "</td></tr>");
+          }
+          html.push("<tr style=\"background:#f1f5f9; font-weight:700;\"><td colspan=\"2\">Current Liabilities</td></tr>");
+          html.push("<tr><td>Director&apos;s Current Account (Net Loan Payable) (Inflows less Outflows)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.directorNet)) + "</td></tr>");
+          if (Math.abs(st.loanNet) >= 0.005) {
+            html.push("<tr><td>External Loan Payable (Net Movement)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.loanNet)) + "</td></tr>");
+          }
+          if (Math.abs(st.contraNet) >= 0.005) {
+            html.push("<tr><td>Contra Clearing Account</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.contraNet)) + "</td></tr>");
+          }
+          html.push("<tr style=\"background:#e0e7ff; font-weight:800;\"><td>TOTAL EQUITY &amp; LIABILITIES</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.totalEquityLiabilities)) + "</td></tr>");
           html.push("</tbody></table>");
         } else if (mode === "dashboard") {
           html.push("<div class=\"a4-kpi-row\">");
-          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Closing Bank Balance</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(closing)) + "</div></div>");
-          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Net Profit / Loss</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(netProfit)) + "</div></div>");
-          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Borrowings &amp; Director Loan</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(loanNet + dirNet)) + "</div></div>");
+          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Closing Bank Balance</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(st.closingBank)) + "</div></div>");
+          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Net Surplus (Profit)</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(st.netSurplus)) + "</div></div>");
+          html.push("<div class=\"a4-kpi\"><div class=\"a4-kpi-label\">Director&apos;s Loan Net</div><div class=\"a4-kpi-val\">" + escapeHtml(formatGBP(st.directorNet)) + "</div></div>");
           html.push("</div>");
           html.push("<h3>Monthly Cash Flow Summary</h3>");
           html.push("<table><thead><tr><th>Month</th><th class=\"text-right\">Operating Income (&pound;)</th><th class=\"text-right\">Operating Expenditure (&pound;)</th><th class=\"text-right\">Net (&pound;)</th></tr></thead><tbody>");
-          var months = Object.keys(monthly).sort();
+          var months = Object.keys(st.monthly).sort();
           for (var m = 0; m < months.length; m++) {
-            var d = monthly[months[m]];
+            var d = st.monthly[months[m]];
             html.push("<tr><td>" + escapeHtml(months[m]) + "</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(d.inc)) + "</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(d.exp)) + "</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(d.inc - d.exp)) + "</td></tr>");
           }
           html.push("</tbody></table>");
@@ -1180,37 +1409,6 @@
         document.getElementById("printPreviewModal").classList.remove("open");
       }
 
-      function exportCsv() {
-        var rows = computeRunningBalances();
-        var lines = [["Num", "Date", "Description", "Category", "Money Out GBP", "Money In GBP", "Balance GBP"].join(",")];
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          lines.push([
-            r.num,
-            r.date,
-            "\"" + String(r.description).replace(/"/g, "\"\"") + "\"",
-            "\"" + String(r.category).replace(/"/g, "\"\"") + "\"",
-            r.out.toFixed(2),
-            r.inAmt.toFixed(2),
-            r.balance.toFixed(2)
-          ].join(","));
-        }
-        try {
-          var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = "LedgerLite_IT_Services_Statement.csv";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast("CSV exported successfully.");
-        } catch (err) {
-          showToast("CSV download failed in this sandbox.", true);
-        }
-      }
-
       function renderMonthlyBarChart(monthly) {
         var wrap = document.getElementById("chartMonthlyBars");
         var months = Object.keys(monthly).sort();
@@ -1229,7 +1427,7 @@
         }
         maxVal = Math.ceil(maxVal / 1000) * 1000;
 
-        var parts = ["<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Monthly Income vs Expenses\">"];
+        var parts = ["<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Monthly Income vs Expenditure\">"];
         for (var g = 0; g <= 4; g++) {
           var frac = g / 4;
           var gy = padT + plotH - frac * plotH;
@@ -1249,57 +1447,16 @@
           var p = ym.split("-");
           var lbl = p.length === 2 ? monthNames[parseInt(p[1], 10) - 1] + " " + p[0].slice(2) : ym;
           parts.push("<rect x=\"" + (cx - barW - 2).toFixed(1) + "\" y=\"" + (padT + plotH - hIn).toFixed(1) + "\" width=\"" + barW.toFixed(1) + "\" height=\"" + Math.max(0, hIn).toFixed(1) + "\" rx=\"3\" fill=\"#10b981\"><title>" + escapeHtml(lbl) + " Income: " + escapeHtml(formatGBP(item.inc)) + "</title></rect>");
-          parts.push("<rect x=\"" + (cx + 2).toFixed(1) + "\" y=\"" + (padT + plotH - hOut).toFixed(1) + "\" width=\"" + barW.toFixed(1) + "\" height=\"" + Math.max(0, hOut).toFixed(1) + "\" rx=\"3\" fill=\"#f43f5e\"><title>" + escapeHtml(lbl) + " Expenses: " + escapeHtml(formatGBP(item.exp)) + "</title></rect>");
+          parts.push("<rect x=\"" + (cx + 2).toFixed(1) + "\" y=\"" + (padT + plotH - hOut).toFixed(1) + "\" width=\"" + barW.toFixed(1) + "\" height=\"" + Math.max(0, hOut).toFixed(1) + "\" rx=\"3\" fill=\"#f43f5e\"><title>" + escapeHtml(lbl) + " Expenditure: " + escapeHtml(formatGBP(item.exp)) + "</title></rect>");
           parts.push("<text x=\"" + cx.toFixed(1) + "\" y=\"" + (h - 12) + "\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--chart-label)\">" + escapeHtml(lbl) + "</text>");
         }
         parts.push("</svg>");
         wrap.innerHTML = parts.join("");
       }
 
-      function renderBalanceLineChart(rows) {
-        var wrap = document.getElementById("chartBalanceLine");
-        if (!rows.length) {
-          wrap.innerHTML = "<p style=\"color:var(--text-muted);\">No data to chart.</p>";
-          return;
-        }
-        var w = 480, h = 250, padL = 62, padR = 16, padT = 18, padB = 34;
-        var plotW = w - padL - padR, plotH = h - padT - padB;
-        var vals = [OPENING_BALANCE];
-        for (var i = 0; i < rows.length; i++) vals.push(rows[i].balance);
-        var minV = Math.min.apply(null, vals);
-        var maxV = Math.max.apply(null, vals);
-        if (minV === maxV) { minV -= 100; maxV += 100; }
-        var span = maxV - minV;
-
-        var parts = ["<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Running Bank Balance\">"];
-        for (var g = 0; g <= 4; g++) {
-          var frac = g / 4;
-          var gy = padT + plotH - frac * plotH;
-          var gVal = minV + frac * span;
-          parts.push("<line x1=\"" + padL + "\" y1=\"" + gy.toFixed(1) + "\" x2=\"" + (w - padR) + "\" y2=\"" + gy.toFixed(1) + "\" stroke=\"var(--chart-grid)\" stroke-width=\"1\" />");
-          parts.push("<text x=\"" + (padL - 8) + "\" y=\"" + (gy + 4).toFixed(1) + "\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--chart-label)\">" + escapeHtml(formatGBP(gVal).replace(".00", "")) + "</text>");
-        }
-        if (minV < 0 && maxV > 0) {
-          var zy = padT + plotH - ((0 - minV) / span) * plotH;
-          parts.push("<line x1=\"" + padL + "\" y1=\"" + zy.toFixed(1) + "\" x2=\"" + (w - padR) + "\" y2=\"" + zy.toFixed(1) + "\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\" stroke-width=\"1\" />");
-        }
-        var pts = [];
-        for (var k = 0; k < vals.length; k++) {
-          var px = padL + (k / Math.max(1, vals.length - 1)) * plotW;
-          var py = padT + plotH - ((vals[k] - minV) / span) * plotH;
-          pts.push(px.toFixed(1) + "," + py.toFixed(1));
-        }
-        parts.push("<polyline fill=\"none\" stroke=\"#6366f1\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" points=\"" + pts.join(" ") + "\" />");
-        parts.push("<text x=\"" + padL + "\" y=\"" + (h - 12) + "\" font-size=\"11\" fill=\"var(--chart-label)\">Start (" + escapeHtml(formatGBP(OPENING_BALANCE)) + ")</text>");
-        parts.push("<text x=\"" + (w - padR) + "\" y=\"" + (h - 12) + "\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--chart-label)\">Latest (" + escapeHtml(formatGBP(vals[vals.length - 1])) + ")</text>");
-        parts.push("</svg>");
-        wrap.innerHTML = parts.join("");
-      }
-
       function renderExpenseDonutChart(directExp, bankCharges, interestOnLoan) {
         var wrap = document.getElementById("chartExpenseDonut");
-        var intLoan = Number(interestOnLoan) || 0;
-        var total = directExp + bankCharges + intLoan;
+        var total = directExp + bankCharges + interestOnLoan;
         if (total <= 0) {
           wrap.innerHTML = "<p style=\"color:var(--text-muted);\">No expenditure recorded.</p>";
           return;
@@ -1307,10 +1464,10 @@
         var r = 64, circ = 2 * Math.PI * r;
         var dLen = (directExp / total) * circ;
         var bLen = (bankCharges / total) * circ;
-        var iLen = (intLoan / total) * circ;
+        var iLen = (interestOnLoan / total) * circ;
         var dPct = (directExp / total) * 100;
         var bPct = (bankCharges / total) * 100;
-        var iPct = (intLoan / total) * 100;
+        var iPct = (interestOnLoan / total) * 100;
 
         wrap.innerHTML = [
           "<div style=\"display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:24px; padding:8px 0;\">",
@@ -1318,14 +1475,14 @@
           "    <circle cx=\"90\" cy=\"90\" r=\"" + r + "\" fill=\"none\" stroke=\"var(--chart-grid)\" stroke-width=\"24\" />",
           "    <circle cx=\"90\" cy=\"90\" r=\"" + r + "\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"24\" stroke-dasharray=\"" + dLen.toFixed(2) + " " + circ.toFixed(2) + "\" transform=\"rotate(-90 90 90)\"><title>Direct Expenses: " + escapeHtml(formatGBP(directExp)) + "</title></circle>",
           "    <circle cx=\"90\" cy=\"90\" r=\"" + r + "\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"24\" stroke-dasharray=\"" + bLen.toFixed(2) + " " + circ.toFixed(2) + "\" stroke-dashoffset=\"" + (-dLen).toFixed(2) + "\" transform=\"rotate(-90 90 90)\"><title>Bank charges: " + escapeHtml(formatGBP(bankCharges)) + "</title></circle>",
-          "    <circle cx=\"90\" cy=\"90\" r=\"" + r + "\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"24\" stroke-dasharray=\"" + iLen.toFixed(2) + " " + circ.toFixed(2) + "\" stroke-dashoffset=\"" + (-(dLen + bLen)).toFixed(2) + "\" transform=\"rotate(-90 90 90)\"><title>Interest on Loan: " + escapeHtml(formatGBP(intLoan)) + "</title></circle>",
+          "    <circle cx=\"90\" cy=\"90\" r=\"" + r + "\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"24\" stroke-dasharray=\"" + iLen.toFixed(2) + " " + circ.toFixed(2) + "\" stroke-dashoffset=\"" + (-(dLen + bLen)).toFixed(2) + "\" transform=\"rotate(-90 90 90)\"><title>Interest on Loan: " + escapeHtml(formatGBP(interestOnLoan)) + "</title></circle>",
           "    <text x=\"90\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text-muted)\">Total P&amp;L</text>",
           "    <text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"var(--text-primary)\">" + escapeHtml(formatGBP(total)) + "</text>",
           "  </svg>",
           "  <div style=\"flex:1; min-width:190px; display:flex; flex-direction:column; gap:10px;\">",
-          "    <div><div style=\"display:flex; justify-content:space-between; font-size:13px; font-weight:700;\"><span><i class=\"legend-dot\" style=\"background:#f43f5e;\"></i>Direct Expenses</span><span class=\"tabular-nums\">" + escapeHtml(formatGBP(directExp)) + "</span></div><div style=\"font-size:11.5px; color:var(--text-muted); margin-top:2px;\">" + dPct.toFixed(1) + "% of total expenditure</div></div>",
-          "    <div><div style=\"display:flex; justify-content:space-between; font-size:13px; font-weight:700;\"><span><i class=\"legend-dot\" style=\"background:#f59e0b;\"></i>Bank charges</span><span class=\"tabular-nums\">" + escapeHtml(formatGBP(bankCharges)) + "</span></div><div style=\"font-size:11.5px; color:var(--text-muted); margin-top:2px;\">" + bPct.toFixed(1) + "% of total expenditure</div></div>",
-          "    <div><div style=\"display:flex; justify-content:space-between; font-size:13px; font-weight:700;\"><span><i class=\"legend-dot\" style=\"background:#8b5cf6;\"></i>Interest on Loan</span><span class=\"tabular-nums\">" + escapeHtml(formatGBP(intLoan)) + "</span></div><div style=\"font-size:11.5px; color:var(--text-muted); margin-top:2px;\">" + iPct.toFixed(2) + "% of total expenditure</div></div>",
+          "    <div><div style=\"display:flex; justify-content:space-between; font-size:13px; font-weight:700;\"><span><i class=\"legend-dot\" style=\"background:#f43f5e;\"></i>Direct Expenses</span><span class=\"tabular-nums\">" + escapeHtml(formatGBP(directExp)) + "</span></div><div style=\"font-size:11.5px; color:var(--text-muted); margin-top:2px;\">" + dPct.toFixed(1) + "% of expenditure</div></div>",
+          "    <div><div style=\"display:flex; justify-content:space-between; font-size:13px; font-weight:700;\"><span><i class=\"legend-dot\" style=\"background:#f59e0b;\"></i>Bank charges</span><span class=\"tabular-nums\">" + escapeHtml(formatGBP(bankCharges)) + "</span></div><div style=\"font-size:11.5px; color:var(--text-muted); margin-top:2px;\">" + bPct.toFixed(1) + "% of expenditure</div></div>",
+          "    <div><div style=\"display:flex; justify-content:space-between; font-size:13px; font-weight:700;\"><span><i class=\"legend-dot\" style=\"background:#8b5cf6;\"></i>Interest on Loan</span><span class=\"tabular-nums\">" + escapeHtml(formatGBP(interestOnLoan)) + "</span></div><div style=\"font-size:11.5px; color:var(--text-muted); margin-top:2px;\">" + iPct.toFixed(2) + "% of expenditure</div></div>",
           "  </div>",
           "</div>"
         ].join("");
@@ -1335,7 +1492,7 @@
         var wrap = document.getElementById("dashboardMonthlySummary");
         var months = Object.keys(monthly).sort();
         var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        var html = ["<div class=\"sub-table-wrap\" style=\"max-height:220px; overflow:auto;\"><table class=\"sub-table\" style=\"min-width:100%;\"><thead><tr><th>Month</th><th class=\"text-right\">Income (&pound;)</th><th class=\"text-right\">Expenses (&pound;)</th><th class=\"text-right\">Net (&pound;)</th></tr></thead><tbody>"];
+        var html = ["<div class=\"sub-table-wrap\"><table class=\"sub-table\" style=\"min-width:100%;\"><thead><tr><th>Month</th><th class=\"text-right\">Operating Income (&pound;)</th><th class=\"text-right\">Operating Expenditure (&pound;)</th><th class=\"text-right\">Monthly Net (&pound;)</th></tr></thead><tbody>"];
         for (var i = 0; i < months.length; i++) {
           var ym = months[i];
           var d = monthly[ym];
@@ -1349,48 +1506,26 @@
       }
 
       function renderDashboard(rows) {
-        var income = 0, interest = 0, directExp = 0, bankCharges = 0, interestOnLoan = 0;
-        var loanIn = 0, loanOut = 0, dirIn = 0, dirOut = 0;
-        var monthly = {};
+        var st = calculateStatements(rows);
+        var margin = st.totalIncome > 0 ? (st.netSurplus / st.totalIncome) * 100 : 0;
 
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          var ym = r.isoDate ? r.isoDate.slice(0, 7) : "Other";
-          if (!monthly[ym]) monthly[ym] = { inc: 0, exp: 0 };
-          if (r.normCat === "Income") { income += r.inAmt; monthly[ym].inc += r.inAmt; }
-          else if (r.normCat === "Interest income") { interest += r.inAmt; monthly[ym].inc += r.inAmt; }
-          else if (r.normCat === "Direct Expenses") { directExp += r.out; monthly[ym].exp += r.out; }
-          else if (r.normCat === "Bank charges") { bankCharges += r.out; monthly[ym].exp += r.out; }
-          else if (r.normCat === "Interest on Loan") { interestOnLoan += r.out; monthly[ym].exp += r.out; }
-          else if (r.normCat === "Loan") { loanIn += r.inAmt; loanOut += r.out; }
-          else if (r.normCat === "Director's Loan") { dirIn += r.inAmt; dirOut += r.out; }
-        }
-
-        var totalIncome = income + interest;
-        var totalExp = directExp + bankCharges + interestOnLoan;
-        var netProfit = totalIncome - totalExp;
-        var borrowingsNet = (loanIn - loanOut) + (dirIn - dirOut);
-        var closing = rows.length ? rows[rows.length - 1].balance : OPENING_BALANCE;
-        var margin = totalIncome > 0 ? (netProfit / totalIncome) * 100 : 0;
-
-        document.getElementById("kpiClosing").textContent = formatGBP(closing);
-        document.getElementById("kpiOpeningSub").textContent = formatGBP(OPENING_BALANCE);
-        document.getElementById("kpiIncome").textContent = formatGBP(totalIncome);
-        document.getElementById("kpiExpense").textContent = formatGBP(totalExp);
+        document.getElementById("kpiClosing").textContent = formatGBP(st.closingBank);
+        document.getElementById("kpiOpeningSub").textContent = formatGBP(st.openingBalance);
+        document.getElementById("kpiIncome").textContent = formatGBP(st.totalIncome);
+        document.getElementById("kpiExpense").textContent = formatGBP(st.totalExpense);
 
         var profitEl = document.getElementById("kpiProfit");
-        profitEl.textContent = formatGBP(netProfit);
-        profitEl.className = "kpi-value tabular-nums " + (netProfit >= 0 ? "text-green" : "text-red");
+        profitEl.textContent = formatGBP(st.netSurplus);
+        profitEl.className = "kpi-value tabular-nums " + (st.netSurplus >= 0 ? "text-green" : "text-red");
         document.getElementById("kpiMarginSub").textContent = "Operating margin: " + margin.toFixed(1) + "%";
 
-        var borrowEl = document.getElementById("kpiBorrowingsNet");
-        borrowEl.textContent = formatGBP(borrowingsNet);
-        borrowEl.className = "kpi-value tabular-nums " + (borrowingsNet >= 0 ? "text-green" : "text-amber");
+        var dirEl = document.getElementById("kpiDirectorLoanNet");
+        dirEl.textContent = formatGBP(st.directorNet);
+        dirEl.className = "kpi-value tabular-nums " + (st.directorNet >= 0 ? "text-green" : "text-amber");
 
-        renderMonthlyBarChart(monthly);
-        renderBalanceLineChart(rows);
-        renderExpenseDonutChart(directExp, bankCharges, interestOnLoan);
-        renderMonthlySummaryTable(monthly);
+        renderMonthlyBarChart(st.monthly);
+        renderExpenseDonutChart(st.directExp, st.bankCharges, st.interestOnLoan);
+        renderMonthlySummaryTable(st.monthly);
       }
 
       function renderLedger(rows) {
@@ -1441,21 +1576,18 @@
       function buildAccordionHtml(key, title, badgeCls, items, mode) {
         var total = 0;
         for (var i = 0; i < items.length; i++) {
-          if (mode === "in") total += items[i].inAmt;
-          else if (mode === "out") total += items[i].out;
-          else total += (items[i].inAmt - items[i].out);
+          total += (mode === "in" ? items[i].inAmt : items[i].out);
         }
         var isOpen = Boolean(openAccordions[key]);
-        var amtColor = mode === "in" ? "var(--green)" : (mode === "out" ? "var(--red)" : (total >= 0 ? "var(--green)" : "var(--amber)"));
+        var amtColor = mode === "in" ? "var(--green)" : "var(--red)";
         var subRows = [];
         if (!items.length) {
           subRows.push("<tr><td colspan=\"5\" class=\"text-center\" style=\"color:var(--text-muted); padding:14px;\">No transactions in this category.</td></tr>");
         } else {
           for (var j = 0; j < items.length; j++) {
             var r = items[j];
-            var amt = mode === "in" ? r.inAmt : (mode === "out" ? r.out : (r.inAmt - r.out));
-            var pctBase = mode === "net" ? Math.abs(total) : total;
-            var pct = pctBase > 0 ? (Math.abs(amt) / pctBase) * 100 : 0;
+            var amt = mode === "in" ? r.inAmt : r.out;
+            var pct = total > 0 ? (amt / total) * 100 : 0;
             subRows.push("<tr><td class=\"tabular-nums\" style=\"font-weight:600;\">" + r.num + "</td><td class=\"tabular-nums\" style=\"white-space:nowrap;\">" + escapeHtml(r.date) + "</td><td>" + escapeHtml(r.description) + "</td><td class=\"text-right tabular-nums\" style=\"font-weight:600;\">" + escapeHtml(formatGBP(amt)) + "</td><td class=\"text-right tabular-nums\" style=\"color:var(--text-muted);\">" + pct.toFixed(1) + "%</td></tr>");
           }
         }
@@ -1476,8 +1608,9 @@
         ].join("");
       }
 
-      function renderPnL(rows) {
-        var groups = { "Income": [], "Interest income": [], "Direct Expenses": [], "Bank charges": [], "Interest on Loan": [], "Loan": [], "Director's Loan": [], "Contra": [] };
+      function renderPnLAndBalanceSheet(rows) {
+        var st = calculateStatements(rows);
+        var groups = { "Income": [], "Interest income": [], "Direct Expenses": [], "Bank charges": [], "Interest on Loan": [] };
         for (var i = 0; i < rows.length; i++) {
           if (groups[rows[i].normCat]) groups[rows[i].normCat].push(rows[i]);
         }
@@ -1491,37 +1624,50 @@
           buildAccordionHtml("Bank charges", "Bank charges", "badge-bank", groups["Bank charges"], "out") +
           buildAccordionHtml("Interest on Loan", "Interest on Loan", "badge-interest-exp", groups["Interest on Loan"], "out");
 
-        document.getElementById("pnlNonPnlAccordions").innerHTML =
-          buildAccordionHtml("Loan", "Loan (Balance Sheet Liability)", "badge-loan-liability", groups["Loan"], "net") +
-          buildAccordionHtml("Director's Loan", "Director's Loan", "badge-loan", groups["Director's Loan"], "net") +
-          buildAccordionHtml("Contra", "Contra", "badge-contra", groups["Contra"], "net");
-
-        var sumIn = function (arr) { return arr.reduce(function (s, x) { return s + x.inAmt; }, 0); };
-        var sumOut = function (arr) { return arr.reduce(function (s, x) { return s + x.out; }, 0); };
-        var sumNet = function (arr) { return arr.reduce(function (s, x) { return s + (x.inAmt - x.out); }, 0); };
-
-        var totalIncome = sumIn(groups["Income"]) + sumIn(groups["Interest income"]);
-        var totalExpense = sumOut(groups["Direct Expenses"]) + sumOut(groups["Bank charges"]) + sumOut(groups["Interest on Loan"]);
-        var netProfit = totalIncome - totalExpense;
-        var loanNet = sumNet(groups["Loan"]);
-        var dirNet = sumNet(groups["Director's Loan"]);
-        var contraNet = sumNet(groups["Contra"]);
-        var reconClosing = Math.round((OPENING_BALANCE + netProfit + loanNet + dirNet + contraNet) * 100) / 100;
-
-        document.getElementById("pnlTotalIncome").textContent = formatGBP(totalIncome);
-        document.getElementById("pnlTotalExpense").textContent = formatGBP(totalExpense);
+        document.getElementById("pnlTotalIncome").textContent = formatGBP(st.totalIncome);
+        document.getElementById("pnlTotalExpense").textContent = formatGBP(st.totalExpense);
 
         var netRow = document.getElementById("pnlNetRow");
-        netRow.className = "pnl-net-profit " + (netProfit >= 0 ? "profit" : "loss");
-        document.getElementById("pnlNetLabel").textContent = netProfit >= 0 ? "Net Profit" : "Net Loss";
-        document.getElementById("pnlNetValue").textContent = formatGBP(netProfit);
+        netRow.className = "pnl-net-profit " + (st.netSurplus >= 0 ? "profit" : "loss");
+        document.getElementById("pnlNetLabel").textContent = "NET SURPLUS (PROFIT FOR THE YEAR)";
+        document.getElementById("pnlNetValue").textContent = formatGBP(st.netSurplus);
 
-        document.getElementById("reconOpening").textContent = formatGBP(OPENING_BALANCE);
-        document.getElementById("reconProfit").textContent = formatGBP(netProfit);
-        document.getElementById("reconBorrowLoan").textContent = formatGBP(loanNet);
-        document.getElementById("reconLoan").textContent = formatGBP(dirNet);
-        document.getElementById("reconContra").textContent = formatGBP(contraNet);
-        document.getElementById("reconClosing").textContent = formatGBP(reconClosing);
+        // Balance Sheet Status Badge
+        var badge = document.getElementById("bsCheckBadge");
+        if (st.isBalanced) {
+          badge.className = "badge badge-income";
+          badge.textContent = "Balance Sheet Check: Balanced (\u00a30.00 diff)";
+        } else {
+          badge.className = "badge badge-expense";
+          badge.textContent = "Out of Balance: " + formatGBP(st.totalAssets - st.totalEquityLiabilities);
+        }
+
+        // Balance Sheet Table 1: ASSETS
+        document.getElementById("bsAssetsBody").innerHTML = [
+          "<tr class=\"bs-group-row\"><td colspan=\"2\">Current Assets</td></tr>",
+          "<tr><td>Cash at Bank (Closing Bank Statement Balance)</td><td class=\"text-right tabular-nums\" style=\"font-weight:700;\">" + escapeHtml(formatGBP(st.closingBank)) + "</td></tr>",
+          "<tr class=\"bs-total-row\"><td>TOTAL ASSETS</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.totalAssets)) + "</td></tr>"
+        ].join("");
+
+        // Balance Sheet Table 2: EQUITY & LIABILITIES
+        var eqRows = [
+          "<tr class=\"bs-group-row\"><td colspan=\"2\">Equity / Accumulated Reserves</td></tr>",
+          "<tr><td>Retained Surplus (Profit from Income &amp; Expenditure)</td><td class=\"text-right tabular-nums\" style=\"font-weight:600;\">" + escapeHtml(formatGBP(st.netSurplus)) + "</td></tr>"
+        ];
+        if (Math.abs(st.openingBalance) >= 0.005) {
+          eqRows.push("<tr><td>Opening Capital / Bank Balance b/f</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.openingBalance)) + "</td></tr>");
+        }
+        eqRows.push("<tr class=\"bs-group-row\"><td colspan=\"2\">Current Liabilities</td></tr>");
+        eqRows.push("<tr><td>Director&apos;s Current Account (Net Loan Payable) (Inflows less Outflows)</td><td class=\"text-right tabular-nums\" style=\"font-weight:600;\">" + escapeHtml(formatGBP(st.directorNet)) + "</td></tr>");
+        if (Math.abs(st.loanNet) >= 0.005) {
+          eqRows.push("<tr><td>External Loan Payable (Net Movement)</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.loanNet)) + "</td></tr>");
+        }
+        if (Math.abs(st.contraNet) >= 0.005) {
+          eqRows.push("<tr><td>Contra Clearing Account</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.contraNet)) + "</td></tr>");
+        }
+        eqRows.push("<tr class=\"bs-total-row\"><td>TOTAL EQUITY &amp; LIABILITIES</td><td class=\"text-right tabular-nums\">" + escapeHtml(formatGBP(st.totalEquityLiabilities)) + "</td></tr>");
+        document.getElementById("bsEquityBody").innerHTML = eqRows.join("");
+
         document.getElementById("toggleAllAccordionsBtn").textContent = allExpanded ? "Collapse All" : "Expand All";
       }
 
@@ -1529,7 +1675,7 @@
         var rows = computeRunningBalances();
         renderDashboard(rows);
         renderLedger(rows);
-        renderPnL(rows);
+        renderPnLAndBalanceSheet(rows);
       }
 
       function openAddModal() {
@@ -1591,8 +1737,12 @@
           if (ev.target === this) closePrintPreview();
         });
 
-        document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
-        document.getElementById("exportCsvSettingsBtn").addEventListener("click", exportCsv);
+        document.getElementById("exportExcelTopBtn").addEventListener("click", exportToExcel);
+        document.getElementById("exportExcelLedgerBtn").addEventListener("click", exportToExcel);
+        document.getElementById("exportExcelPnlBtn").addEventListener("click", exportToExcel);
+        document.getElementById("exportExcelSettingsBtn").addEventListener("click", exportToExcel);
+        document.getElementById("exportCsvLedgerBtn").addEventListener("click", exportCsv);
+
         document.getElementById("addTxTopBtn").addEventListener("click", openAddModal);
 
         document.getElementById("saveOpeningBtn").addEventListener("click", function () {
@@ -1661,10 +1811,10 @@
 
         document.getElementById("toggleAllAccordionsBtn").addEventListener("click", function () {
           allExpanded = !allExpanded;
-          ["Income", "Interest income", "Direct Expenses", "Bank charges", "Interest on Loan", "Loan", "Director's Loan", "Contra"].forEach(function (k) {
+          ["Income", "Interest income", "Direct Expenses", "Bank charges", "Interest on Loan"].forEach(function (k) {
             openAccordions[k] = allExpanded;
           });
-          renderPnL(computeRunningBalances());
+          renderPnLAndBalanceSheet(computeRunningBalances());
         });
 
         document.getElementById("closeTxModalBtn").addEventListener("click", closeModal);
